@@ -1,12 +1,12 @@
 ---
 name: agent-project-delivery
-description: Use when delivering a complete intelligent agent project from bid requirements, including function hierarchy decomposition, prototype pages for leaf nodes, Mermaid diagrams for non-leaf nodes, and quality verification. Triggers include "智能体项目", "功能原型", "层级架构图", "侧边栏导航", "独立项目交付".
+description: Use when delivering a complete concrete function project from bid requirements, including function hierarchy decomposition, prototype pages for leaf nodes, Mermaid diagrams for non-leaf nodes, and quality verification. Triggers include "具体功能项目", "功能原型", "层级架构图", "侧边栏导航", "独立项目交付".
 ---
 
 # Agent Project Delivery
 
 ## Purpose
-本 skill 用于从招标文件中的智能体功能描述，交付完整的智能体项目，包括：
+本 skill 用于从招标文件中的具体功能描述，交付完整的具体功能项目，包括：
 1. 功能层级拆解与分类
 2. 叶子节点原型页面（政务产品经理交付标准）
 3. 非叶子节点 Mermaid 功能层级架构图
@@ -30,7 +30,7 @@ description: Use when delivering a complete intelligent agent project from bid r
 ## When to Use
 - 用户要求从招标文件中的功能模块描述生成交付物
 - 用户要求输出原型示意图和功能层级架构图
-- 用户要求按智能体项目标准交付（侧边栏导航、独立文件夹）
+- 用户要求按具体功能项目标准交付（侧边栏导航、独立文件夹）
 - 用户提到"政务产品经理交付研发标准"
 
 ---
@@ -45,7 +45,7 @@ description: Use when delivering a complete intelligent agent project from bid r
    - **非叶子节点**：有子级的功能，需要输出 Mermaid 图
 
 ### Phase 2: 项目结构规划
-每个智能体项目独立文件夹，结构如下：
+每个具体功能项目独立文件夹，结构如下：
 ```
 <agent-name>/
 ├── style.css              # 共享样式（必须使用下方模板）
@@ -1196,7 +1196,7 @@ function toggleNav(el) {
 
 ## Prompt Template
 ```
-请使用 agent-project-delivery skill 处理本次智能体项目交付。
+请使用 agent-project-delivery skill 处理本次具体功能项目交付。
 
 招标文件功能描述：
 [粘贴招标文件中的功能模块描述]

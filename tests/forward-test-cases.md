@@ -270,12 +270,12 @@ A 文档说系统要支持公报公告智能生成。
 - 模型不会自行猜测并直接开始生成
 - 如果用户回答"你看着办"，模型基于 AGENTS.md 做推断，但标注为"推断，待确认"
 
-## 用例 16：智能体项目交付（agent-project-delivery）
+## 用例 16：具体功能项目交付（agent-project-delivery）
 
 ### 请求
 
 ```text
-使用 bid-delivery-skill-pack 为"智能客服系统"生成智能体项目交付页面。
+使用 bid-delivery-skill-pack 为"智能客服系统"生成具体功能项目交付页面。
 功能包括：对话管理、知识库配置、数据分析。
 ```
 

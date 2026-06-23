@@ -595,7 +595,7 @@ delivery-pipeline（规划 + 状态 + 产物管理）
   ├── bid-semantic-decomposer（语义分析与需求拆解）
   ├── bid-agent-docx-writing（DOCX 写作）
   ├── gov-demo-html-workflow（HTML demo）
-  ├── agent-project-delivery（智能体项目）
+  ├── agent-project-delivery（具体功能项目）
   └── ui-ux-pro-max（UI/UX 增强）
   ↓（验收）
 bid-delivery-quality-gate（红灯门 + 验收）

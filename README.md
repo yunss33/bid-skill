@@ -140,9 +140,9 @@ MD 转 DOCX/Word 的状态记录写入任务 `index.md`，至少记录：
 演示页只展示采购方需求、响应方案、系统能力、实施路径和交付成果，不展示内部写作过程。
 ```
 
-### 7. 生成智能体项目原型
+### 7. 生成具体功能项目原型
 
-当招标内容要求展示“智能体能力层、过程层、原子节点、叶子节点页面”时，使用 `agent-project-delivery`。
+当招标内容要求展示“具体功能能力层、过程层、原子节点、叶子节点页面”时，使用 `agent-project-delivery`。
 
 推荐产物：
 
@@ -152,7 +152,7 @@ MD 转 DOCX/Word 的状态记录写入任务 `index.md`，至少记录：
 03_html_demo/agent-project/pages/
 ```
 
-该 skill 适合做智能体项目型交付：一级能力导航、叶子节点业务页面、非叶子节点 Mermaid 架构图、侧边栏导航和独立项目文件夹。
+该 skill 适合做具体功能项目型交付：一级能力导航、叶子节点业务页面、非叶子节点 Mermaid 架构图、侧边栏导航和独立项目文件夹。
 
 ### 8. DOCX 功能点配图和截图插入
 
@@ -215,7 +215,7 @@ python scripts/check_bid_delivery.py outputs/示例项目投标响应/03_html_de
 | DOCX 写作 | `bid-agent-docx-writing` | Word 样式、标题编号、题注、表格和图文规则 |
 | 政务 demo | `gov-demo-html-workflow` | 蓝白政务业务系统 HTML demo |
 | UI 优化 | `ui-ux-pro-max` | HTML 信息架构、组件状态、视觉密度和可读性 |
-| 智能体项目 | `agent-project-delivery` | 智能体能力层级、叶子节点页面和 Mermaid 图 |
+| 具体功能项目 | `agent-project-delivery` | 具体功能能力层级、叶子节点页面和 Mermaid 图 |
 | 演示页 | `html-ppt` | HTML PPT、汇报页、演示模板 |
 | 图文插入 | `bid-docx-feature-figure-workflow` | 截图插入 DOCX、红框图、Caption 题注和图文相邻 |
 
@@ -370,7 +370,7 @@ bid-delivery-skill-pack/
       SKILL.md
       scripts/
         capture-demo-screenshots.ps1
-    agent-project-delivery/      ← 智能体项目专项规则
+    agent-project-delivery/      ← 具体功能项目专项规则
       SKILL.md
     ui-ux-pro-max/               ← UI/UX 专项规则
       SKILL.md
@@ -416,7 +416,7 @@ bid-delivery-skill-pack/
 | 层级 | 位置 | 职责 | 稳定性 |
 |---|---|---|---|
 | **核心原则层** | `principles/` | 通用方法论（内容边界、读者视角、反问机制、物理客观校验、信息密度、页面拆分）与包维护规则 | 高，不随交付物类型变化 |
-| **交付物专项层** | `skills/` | 各交付物类型的专项规则（DOCX/HTML/设计图/智能体项目） | 中，随交付物需求变化 |
+| **交付物专项层** | `skills/` | 各交付物类型的专项规则（DOCX/HTML/设计图/具体功能项目） | 中，随交付物需求变化 |
 | **工具层** | `scripts/` | 检查脚本、截图脚本等工具 | 低，随技术栈变化 |
 
 **引用关系：**
@@ -440,7 +440,7 @@ bid-delivery-skill-pack/
 - `bid-docx-feature-figure-workflow`：DOCX 功能点配图、红框重点、主页面+详情页拆图、Caption 题注、图文相邻、自动校验报告。
 - `gov-demo-html-workflow`：政务 HTML demo、多页业务流程、蓝白界面、截图脚本和视觉验收、页面信息密度通过逻辑判断达到合理状态（详见 principles/information-density.md）、页面拆分规则（表单/列表/预览/配置/概览/明细必须分开）。
 - `ui-ux-pro-max`：UI/UX 设计增强能力，已按本项目要求补充政务业务系统 demo 规则；用于 HTML demo 信息架构、视觉密度、组件状态和截图体验优化。
-- `agent-project-delivery`：智能体项目交付，功能层级拆解、叶子节点原型页、非叶子节点 Mermaid 图、侧边栏导航（一级分类固定不折叠）、独立项目文件夹、页面信息密度标准、页面拆分规则（每页一个用户任务）。
+- `agent-project-delivery`：具体功能项目交付，功能层级拆解、叶子节点原型页、非叶子节点 Mermaid 图、侧边栏导航（一级分类固定不折叠）、独立项目文件夹、页面信息密度标准、页面拆分规则（每页一个用户任务）。
 - `bid-writing-logic-enhancer`：标书正文撰写/修改/质量增强，建立业务逻辑和正式正文边界，将提示词、工作稿、原子能力列表、Markdown 分块转为面向评标专家的正式投标正文。撰写模式与修改模式分离。
 - `bid-agent-feature-decomposer`：标书原文扩展与智能体功能点三层逻辑扩展（能力层→过程层→实现层），逐条子点走完需求理解/技术方案/功能点拆分/技术实现/质量闸门。
 - `智能体功能点拆分`：从标书原文中拆出功能点清单（能力名称而非原文摘抄、同动词合并、层级结构识别），生成原文与功能点对照 HTML，并将功能实现正文写入 DOCX；`bid-agent-feature-decomposer` 的特定子任务工具。

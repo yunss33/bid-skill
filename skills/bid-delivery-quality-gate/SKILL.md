@@ -94,7 +94,7 @@ The final deliverable must read as a professional bid response for招标审核�
 - 对于 DOCX 标书写作、标题层级、正文样式、题注、图片绑定、灰度图、Word 包检查，使用 [bid-agent-docx-writing](../bid-agent-docx-writing/SKILL.md)
 - 对于 DOCX 功能点配图、红框重点、主页面+详情页拆图、Caption 题注、图文相邻、自动校验报告，使用 [bid-docx-feature-figure-workflow](../bid-docx-feature-figure-workflow/SKILL.md)
 - 对于政务 HTML demo、多页工作流、截图采集、蓝白政务软件 UI，使用 [gov-demo-html-workflow](../gov-demo-html-workflow/SKILL.md)
-- 对于智能体项目交付（功能层级分解、叶子节点原型页、非叶子节点 Mermaid 图、侧边栏导航、独立项目文件夹），使用 [agent-project-delivery](../agent-project-delivery/SKILL.md)
+- 对于具体功能项目交付（功能层级分解、叶子节点原型页、非叶子节点 Mermaid 图、侧边栏导航、独立项目文件夹），使用 [agent-project-delivery](../agent-project-delivery/SKILL.md)
 - 对于 HTML 演示文稿、PPT 风格页面、幻灯片、演讲者模式页面、小红书图文等静态 HTML 展示物的生成，使用 [html-ppt](../html-ppt/SKILL.md) 按模板驱动方式生成，包含 36 主题/31 布局/27 动画/演讲者模式
 - 对于直接代码/脚本修改，遵循项目编码工作流并用真实命令验证
 - 对于完整任务启动提示词，使用 [prompts/master-prompt.md](../../prompts/master-prompt.md)
