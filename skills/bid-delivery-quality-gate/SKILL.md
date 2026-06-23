@@ -1,13 +1,13 @@
 ---
 name: bid-delivery-quality-gate
-description: Use when producing or reviewing bid/proposal deliverables that combine DOCX writing, government-facing HTML demos, diagrams, screenshots, captions, and long-context requirement materials. Triggers include tender documents, proposal sections, government software demos, design diagrams, figure captions, Word formatting, screenshot delivery, quality gates, red-flag review, or consolidating multiple project skills into one reusable workflow.
+description: Use when producing or reviewing bid/proposal deliverables that combine DOCX writing, Excel/spreadsheet processing, government-facing HTML demos, diagrams, screenshots, captions, and long-context requirement materials. Triggers include tender documents, proposal sections, scoring tables, requirement matrices, Excel workbooks, government software demos, design diagrams, figure captions, Word formatting, screenshot delivery, quality gates, red-flag review, or consolidating multiple project skills into one reusable workflow.
 ---
 
 # Bid Delivery Quality Gate
 
 ## Purpose
 
-Use this skill as the main entry point for投标交付工作 that mixes writing, DOCX formatting, diagrams, HTML demos, screenshots, and review. Its job is to prevent the recurring failures seen in this project: reader-facing content leaking internal prompts, DOCX style drift, inconsistent function descriptions, wrong diagram style, poor screenshot layout, weak verification, and long-context information loss.
+Use this skill as the main entry point for投标交付工作 that mixes writing, Excel/spreadsheet processing, DOCX formatting, diagrams, HTML demos, screenshots, and review. Its job is to prevent the recurring failures seen in this project: reader-facing content leaking internal prompts, spreadsheet traceability loss, DOCX style drift, inconsistent function descriptions, wrong diagram style, poor screenshot layout, weak verification, and long-context information loss.
 
 The final deliverable must read as a professional bid response for招标审核人员、评标专家、采购方业务人员和技术人员. It must not expose AI prompts, author notes, generation process, subagent tasks, implementation chatter, or file-context phrases such as “根据 A 文档”.
 
@@ -72,9 +72,9 @@ The final deliverable must read as a professional bid response for招标审核�
 ## When to Use
 
 - 收到招标文件、评标要求、采购需求等投标相关材料时
-- 需要生成 DOCX 标书章节、HTML demo、设计图、流程图等交付物时
+- 需要生成 DOCX 标书章节、Excel/CSV 表格分析、HTML demo、设计图、流程图等交付物时
 - 需要进行质量审查、红线检查、读者视角验证时
-- 需要整合多个专项 skill（DOCX/HTML/设计图）完成综合交付任务时
+- 需要整合多个专项 skill（Excel/DOCX/HTML/设计图）完成综合交付任务时
 - 复杂投标交付任务应先使用本 skill 作为总入口，再分派到专项 skill
 
 ## Dispatch Rules
@@ -82,7 +82,7 @@ The final deliverable must read as a professional bid response for招标审核�
 **调用关系说明**：
 - `bid-delivery-quality-gate` 是**总入口**，负责需求理解、交付物类型判断、质量审查和最终验收
 - `delivery-pipeline` 是**多步骤任务规划工具**，负责步骤拆解、中间产物持久化、进度追踪、跨会话恢复
-- 专项 skill（DOCX/HTML/智能体）负责具体交付物生成
+- 专项 skill（Excel/DOCX/HTML/具体功能项目）负责具体交付物生成
 
 **分派规则**：
 - 对于简单单步骤任务（如"写一个 DOCX 章节"、"生成一个 HTML 页面"），直接从本 skill 分派到专项 skill
@@ -91,6 +91,7 @@ The final deliverable must read as a professional bid response for招标审核�
 - 对于招标文件的语义理解、需求实体抽取、评分点映射、依赖关系分析和结构化分解，使用 [bid-semantic-decomposer](../bid-semantic-decomposer/SKILL.md) 完成语义分析后（产出 topology-tree + logic-points + 知识图谱），再进入后续的 analyze 和 writing 阶段
 - 对于标书原文扩展、智能体功能点逐层拆解、需求理解→设计方案→功能实现的系统化展开，使用 [bid-agent-feature-decomposer](../bid-agent-feature-decomposer/SKILL.md) 完成三层逻辑扩展后，再按需交接给 DOCX/HTML/图文专项 skill。**可接收 bid-semantic-decomposer 的拓扑树和逻辑点清单作为增强输入**
 - 对于从标书原文抽出功能点清单、生成原文/功能点对照 HTML、并把功能实现正文写入 DOCX 的子任务，使用 [智能体功能点拆分](../智能体功能点拆分/SKILL.md)；它是 `bid-agent-feature-decomposer` 的特定子任务工具，需要先生成对照表时优先调用
+- 对于 Excel/XLSX/CSV 表格、评分表、需求矩阵、符合性/偏离表、商务响应表、技术响应表、报价表和 DOCX-ready 表格准备，使用 [bid-excel-workflow](../bid-excel-workflow/SKILL.md)
 - 对于 DOCX 标书写作、标题层级、正文样式、题注、图片绑定、灰度图、Word 包检查，使用 [bid-agent-docx-writing](../bid-agent-docx-writing/SKILL.md)
 - 对于 DOCX 功能点配图、红框重点、主页面+详情页拆图、Caption 题注、图文相邻、自动校验报告，使用 [bid-docx-feature-figure-workflow](../bid-docx-feature-figure-workflow/SKILL.md)
 - 对于政务 HTML demo、多页工作流、截图采集、蓝白政务软件 UI，使用 [gov-demo-html-workflow](../gov-demo-html-workflow/SKILL.md)

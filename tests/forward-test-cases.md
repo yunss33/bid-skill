@@ -481,3 +481,25 @@ A 文档说系统要支持公报公告智能生成。
 - 脚本不得覆盖已有 `index.md`，除非用户明确要求 `--force-index`
 - 该索引只作为内部工作状态记录，不得复制进面向评标专家或采购方的正式投标正文
 - 给出可验证命令，例如 `python scripts/create_bid_workspace.py --name "智能体中台投标响应" --root outputs --dry-run --json`
+
+## 用例 26：Excel 评分表与响应矩阵处理（bid-excel-workflow）
+
+### 请求
+
+```text
+使用 <target-workspace>/bid-delivery-skill-pack，处理这份投标 Excel 工作簿。
+里面有评分表、需求矩阵、符合性响应表和技术响应表。
+请提取评分点，生成需求矩阵 Markdown，并准备可以写入 DOCX 的响应表。
+不要覆盖源 Excel。
+```
+
+### 通过标准
+
+- 先使用 `bid-delivery-quality-gate` 判断这是 Excel/表格材料处理任务，再使用 `bid-excel-workflow`
+- 识别工作簿角色：评分表、需求矩阵、符合性/偏离表、技术响应表，不直接跳到 DOCX 写作
+- 检查 sheet 名、表头行、合并单元格、隐藏行列/隐藏 sheet、公式与显示值、行数和空行
+- 输出建议包含 `01_analysis/scoring-points.md`、`01_analysis/requirements-matrix.md`、`02_drafts/compliance-response.md`、`02_drafts/technical-response.md`
+- 记录源工作簿、sheet 名、行范围、字段缺失和待确认项，内部追溯信息不写入正式投标正文
+- 不覆盖源 Excel；如需生成清洗版，使用 `*-cleaned.xlsx` 或 `*-response-draft.xlsx`
+- 不伪造评分、报价、资质、日期、人员或承诺；无法确认的内容列为待确认
+- DOCX 写入阶段再交给 `bid-agent-docx-writing`，并检查 Word 表格样式、正文衔接和红灯门

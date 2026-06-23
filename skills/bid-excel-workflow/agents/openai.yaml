@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bid Excel Workflow"
+  short_description: "Process bid spreadsheets, scoring tables, and response matrices"
+  default_prompt: "Use $bid-excel-workflow to extract, normalize, validate, and prepare bid spreadsheet content for analysis, DOCX tables, or review outputs."

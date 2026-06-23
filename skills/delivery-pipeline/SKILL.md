@@ -490,6 +490,7 @@ skill 执行失败时，按以下优先级处理：
 | `extract` | 源文档提取 | `source-extract.md` |
 | `semantic_decompose` | 语义分解与关系分析 | `requirements.md`, `relationship-map.md`, `analysis-summary.md` |
 | `analyze` | 需求/评分点拆解 | `requirements.md`, `scoring-points.md` |
+| `process_excel` | Excel/CSV 表格处理 | `requirements-matrix.md`, `scoring-points.md`, `compliance-response.md` |
 | `outline` | 大纲/章节规划 | `outline.md` |
 | `write_docx` | DOCX 正文写作 | `*.docx` |
 | `generate_diagrams` | 设计图生成 | `diagrams/*.png` |
@@ -593,6 +594,7 @@ bid-delivery-quality-gate（总入口：需求理解 + 交付物判断 + 质量�
   ↓（复杂多步骤任务）
 delivery-pipeline（规划 + 状态 + 产物管理）
   ├── bid-semantic-decomposer（语义分析与需求拆解）
+  ├── bid-excel-workflow（Excel 表格与矩阵处理）
   ├── bid-agent-docx-writing（DOCX 写作）
   ├── gov-demo-html-workflow（HTML demo）
   ├── agent-project-delivery（具体功能项目）
@@ -617,6 +619,7 @@ bid-delivery-quality-gate（红灯门 + 验收）
 | `extract` | 无（直接用 Read 工具提取） |
 | `semantic_decompose` | `bid-semantic-decomposer` |
 | `analyze` | 无（结构化分析，写入 artifacts） |
+| `process_excel` | `bid-excel-workflow` |
 | `outline` | 无（基于 artifacts 规划大纲） |
 | `write_docx` | `bid-agent-docx-writing` |
 | `generate_diagrams` | `bid-agent-docx-writing`（Diagram Gates） |
@@ -644,6 +647,7 @@ pipeline 的核心价值之一是**把步骤编排和 subagent 调度打通**。
 |---|---|---|---|
 | `extract` | 可选 | 并行 | 多份源文档可并行提取，每份文档一个 subagent |
 | `analyze` | 推荐 | 并行 | 需求拆解、评分点分析、格式要求分析可并行 |
+| `process_excel` | 推荐 | 并行 | 多个工作表、评分表、响应表可分给不同 subagent，但主线程必须统一字段和行数校验 |
 | `outline` | 不推荐 | 主线程 | 大纲需要全局视角，主线程基于 artifacts 规划 |
 | `write_docx` | 推荐 | 并行 | 不同章节可分配给不同 subagent 并行写作 |
 | `generate_diagrams` | 推荐 | 并行 | 每张图独立，一个 subagent 一张图 |

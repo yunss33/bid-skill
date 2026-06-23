@@ -1,6 +1,6 @@
 # Bid Delivery Skill Pack
 
-这是投标交付工作沉淀出的项目级 skill 整合包。目标是把 DOCX 标书写作、政务 HTML demo、设计图/流程图、截图交付、长上下文记录、subagent 审查和红灯门机制统一成一套可复用规范。
+这是投标交付工作沉淀出的项目级 skill 整合包。目标是把 Excel 表格处理、DOCX 标书写作、政务 HTML demo、设计图/流程图、截图交付、长上下文记录、subagent 审查和红灯门机制统一成一套可复用规范。
 
 ## 入口
 
@@ -14,7 +14,7 @@ skills/bid-delivery-quality-gate/SKILL.md
 
 ## 完整流程使用案例
 
-以下案例展示一个完整投标交付任务如何使用本整合包中的全部 skill。假设任务是：采购方上传了招标文件、评分办法、既有素材和 Word 模板，需要形成正式投标响应 DOCX、需求拆解材料、政务 HTML demo、PPT/HTML 演示页、功能点配图和交付前审查结果。
+以下案例展示一个完整投标交付任务如何使用本整合包中的全部 skill。假设任务是：采购方上传了招标文件、评分办法、Excel 评分表/响应矩阵、既有素材和 Word 模板，需要形成正式投标响应 DOCX、需求拆解材料、政务 HTML demo、PPT/HTML 演示页、功能点配图和交付前审查结果。
 
 ### 0. 启动总入口
 
@@ -22,7 +22,7 @@ skills/bid-delivery-quality-gate/SKILL.md
 
 ```text
 使用本目录的 skills/bid-delivery-quality-gate/SKILL.md 作为总入口处理本次投标交付。
-本次目标是根据招标文件和评分办法，形成正式投标响应 DOCX、需求拆解材料、HTML demo、PPT/HTML 演示页和交付前审查结果。
+本次目标是根据招标文件、评分办法和 Excel 表格材料，形成正式投标响应 DOCX、需求拆解材料、HTML demo、PPT/HTML 演示页和交付前审查结果。
 请先判断最终读者、交付物类型、覆盖范围、材料来源、输出格式和需要调用的专项 skill。
 ```
 
@@ -41,7 +41,7 @@ python scripts/create_bid_workspace.py --name "示例项目投标响应" --root 
 ```text
 outputs/示例项目投标响应/
   00_source/      招标文件、评分办法、Word 模板、既有素材
-  01_analysis/    拆解结果、评分点、需求矩阵
+  01_analysis/    拆解结果、评分点、需求矩阵、Excel 提取结果
   02_drafts/      MD 正文草稿
   03_html_demo/   政务 HTML demo、PPT/HTML 演示页
   04_docx/        DOCX/Word 中间版和交付版
@@ -80,7 +80,22 @@ outputs/示例项目投标响应/
 
 该阶段的重点是避免把“要求、标准、验收口径”误拆成独立功能点，并确保功能名称是能力名称，不是原文短句复制。
 
-### 4. 撰写正式投标正文
+### 4. 处理 Excel 表格与响应矩阵
+
+当材料中包含评分表、需求矩阵、符合性/偏离表、商务响应表、技术响应表、报价表或 CSV/XLSX 工作簿时，使用 `bid-excel-workflow`。
+
+推荐产物：
+
+```text
+01_analysis/scoring-points.md          评分点提取结果
+01_analysis/requirements-matrix.md     需求矩阵
+02_drafts/compliance-response.md       符合性/偏离响应草稿
+02_drafts/technical-response.md        技术响应表草稿
+```
+
+该阶段只准备可追溯表格内容，不覆盖源 Excel，不伪造评分、报价、资质、日期或人员信息。需要进入 DOCX 的表格，交给 `bid-agent-docx-writing` 做 Word 表格样式和题注/正文衔接检查。
+
+### 5. 撰写正式投标正文
 
 正式正文建议先写成 MD，再转换为 DOCX/Word。正文增强阶段使用 `bid-writing-logic-enhancer` 和 `bid-agent-docx-writing`。
 
@@ -104,7 +119,7 @@ MD 转 DOCX/Word 的状态记录写入任务 `index.md`，至少记录：
 待确认项：未确认事实、参数、承诺、业绩、人员安排
 ```
 
-### 5. 生成政务 HTML demo
+### 6. 生成政务 HTML demo
 
 当需要评审可查看的软件原型、业务页面或截图素材时，使用 `gov-demo-html-workflow`。
 
@@ -121,7 +136,7 @@ MD 转 DOCX/Word 的状态记录写入任务 `index.md`，至少记录：
 
 如果 HTML demo 需要更细的界面布局、组件状态、视觉密度和可读性优化，调用 `ui-ux-pro-max` 辅助设计信息架构、组件层级、配色和交互细节。
 
-### 6. 生成 PPT/HTML 演示材料
+### 7. 生成 PPT/HTML 演示材料
 
 当交付物是演示页、汇报页、课程页或 HTML 版 PPT 时，使用 `html-ppt`。
 
@@ -140,7 +155,7 @@ MD 转 DOCX/Word 的状态记录写入任务 `index.md`，至少记录：
 演示页只展示采购方需求、响应方案、系统能力、实施路径和交付成果，不展示内部写作过程。
 ```
 
-### 7. 生成具体功能项目原型
+### 8. 生成具体功能项目原型
 
 当招标内容要求展示“具体功能能力层、过程层、原子节点、叶子节点页面”时，使用 `agent-project-delivery`。
 
@@ -154,7 +169,7 @@ MD 转 DOCX/Word 的状态记录写入任务 `index.md`，至少记录：
 
 该 skill 适合做具体功能项目型交付：一级能力导航、叶子节点业务页面、非叶子节点 Mermaid 架构图、侧边栏导航和独立项目文件夹。
 
-### 8. DOCX 功能点配图和截图插入
+### 9. DOCX 功能点配图和截图插入
 
 当 DOCX 正文需要把 HTML demo 截图、红框标注图、功能界面图插入到对应功能点附近时，使用 `bid-docx-feature-figure-workflow`。
 
@@ -172,7 +187,7 @@ MD 转 DOCX/Word 的状态记录写入任务 `index.md`，至少记录：
 
 图题不要嵌入图片，题注必须由 Word/WPS 的 Caption 样式生成。
 
-### 9. 交付前审查和修订闭环
+### 10. 交付前审查和修订闭环
 
 交付前至少做三类审查：
 
@@ -184,7 +199,7 @@ MD 转 DOCX/Word 的状态记录写入任务 `index.md`，至少记录：
 
 主线程负责最终裁决；复杂任务可使用独立审查子任务，但子任务过程、检查清单和内部判断不得进入正式投标正文。
 
-### 10. 红灯门和发布前验证
+### 11. 红灯门和发布前验证
 
 包自身检查：
 
@@ -202,7 +217,7 @@ python scripts/check_bid_delivery.py outputs/示例项目投标响应/03_html_de
 
 若出现内部提示词、作者视角、上下文泄露、虚假承诺、DOCX 题注错误、HTML 风格偏差、图片/正文不一致等红灯项，先修复再交付。
 
-### 11. 全部 skill 在流程中的位置
+### 12. 全部 skill 在流程中的位置
 
 | 阶段 | 使用 skill | 作用 |
 |---|---|---|
@@ -211,6 +226,7 @@ python scripts/check_bid_delivery.py outputs/示例项目投标响应/03_html_de
 | 招标拆解 | `bid-semantic-decomposer` | 需求、评分点、约束、关系映射 |
 | 功能扩写 | `bid-agent-feature-decomposer` | 按能力层、过程层、实现层扩展正文骨架 |
 | 功能点对照 | `智能体功能点拆分` | 功能点抽取、原文对照 HTML、功能实现正文 |
+| Excel 表格 | `bid-excel-workflow` | 评分表、需求矩阵、符合性/偏离表、响应表、DOCX-ready 表格 |
 | 正文增强 | `bid-writing-logic-enhancer` | 把工作稿改为正式投标表达，去除内部痕迹 |
 | DOCX 写作 | `bid-agent-docx-writing` | Word 样式、标题编号、题注、表格和图文规则 |
 | 政务 demo | `gov-demo-html-workflow` | 蓝白政务业务系统 HTML demo |
@@ -242,6 +258,7 @@ python scripts/check_bid_delivery.py outputs/示例项目投标响应/03_html_de
 基础运行依赖：
 
 - Python 3：运行 `scripts/check_bid_delivery.py` 和 `scripts/self_check.py`
+- `openpyxl` / `pandas`：仅在需要深度读取或整理 Excel/XLSX/CSV 表格时使用
 - `python-docx`：仅在需要深度 DOCX 编辑时使用，轻量检查脚本本身不强依赖
 - Chrome/Edge 或 Playwright/Puppeteer：仅在需要 HTML 截图验收时使用
 
@@ -328,7 +345,7 @@ python scripts/self_check.py
 自检项目：
 - 三层架构目录完整性（principles/skills/scripts/prompts/tests）
 - principles/ 文件完整性（6 个核心原则文件）
-- skills/ 文件存在性（9 个 skill）
+- skills/ 文件存在性（自动发现所有 `skills/*/SKILL.md`）
 - skills/ 是否正确引用 principles/
 - scripts/ 存在性
 - scripts/create_bid_workspace.py 存在性和 Python 语法
@@ -360,6 +377,9 @@ bid-delivery-skill-pack/
       agents/openai.yaml
     bid-semantic-decomposer/     ← 语义分析（标书阅读理解、需求拆分、关系映射）
       SKILL.md
+    bid-excel-workflow/          ← Excel 表格与响应矩阵专项规则
+      SKILL.md
+      agents/openai.yaml
     bid-agent-docx-writing/      ← DOCX 专项规则
       SKILL.md
     bid-docx-feature-figure-workflow/ ← DOCX 功能点配图专项规则
@@ -416,7 +436,7 @@ bid-delivery-skill-pack/
 | 层级 | 位置 | 职责 | 稳定性 |
 |---|---|---|---|
 | **核心原则层** | `principles/` | 通用方法论（内容边界、读者视角、反问机制、物理客观校验、信息密度、页面拆分）与包维护规则 | 高，不随交付物类型变化 |
-| **交付物专项层** | `skills/` | 各交付物类型的专项规则（DOCX/HTML/设计图/具体功能项目） | 中，随交付物需求变化 |
+| **交付物专项层** | `skills/` | 各交付物类型的专项规则（Excel/DOCX/HTML/设计图/具体功能项目） | 中，随交付物需求变化 |
 | **工具层** | `scripts/` | 检查脚本、截图脚本等工具 | 低，随技术栈变化 |
 
 **引用关系：**
@@ -436,6 +456,7 @@ bid-delivery-skill-pack/
 - `delivery-pipeline`：交付流水线规划，负责任务拆解、中间产物持久化（源文档只提取一次）、进度追踪、跨会话恢复、深度推理（引用 principles/ 核心原则）、丰田管理（3定/5W2H/流程化/标准化/自动化）、防重复机制（思维链去重/Skill缓存/上下文摘要/单轮单次约束/重复检测）。多步骤任务优先使用。
 - `bid-delivery-quality-gate`：总入口，负责分流、红灯门、读者视角、长上下文记录、subagent 使用和最终验收。
 - `bid-semantic-decomposer`：标书语义分析，负责招标文件阅读理解、需求实体抽取（功能需求/技术约束/商务要求/评分标准）、需求-评分点关系映射、需求依赖分析、隐含需求推断、矛盾歧义检测。输出结构化产物（requirements.md、relationship-map.md、analysis-summary.md）供下游 skill 使用。
+- `bid-excel-workflow`：投标 Excel 表格处理，负责评分表、需求矩阵、符合性/偏离表、商务响应表、技术响应表、报价表和 CSV/XLSX 工作簿的提取、规范化、追溯记录、DOCX-ready 表格准备和红灯风险识别。
 - `bid-agent-docx-writing`：DOCX 标书正文、样式、标题编号、题注、黑白/灰度图、设计图需求清单、设计图信息密度由业务复杂度决定（详见 principles/information-density.md）。
 - `bid-docx-feature-figure-workflow`：DOCX 功能点配图、红框重点、主页面+详情页拆图、Caption 题注、图文相邻、自动校验报告。
 - `gov-demo-html-workflow`：政务 HTML demo、多页业务流程、蓝白界面、截图脚本和视觉验收、页面信息密度通过逻辑判断达到合理状态（详见 principles/information-density.md）、页面拆分规则（表单/列表/预览/配置/概览/明细必须分开）。
@@ -468,7 +489,7 @@ prompts/master-prompt.md
 
 ```text
 使用本目录的 skills/bid-delivery-quality-gate 作为总入口处理本次投标交付。
-先定位源材料、模板、既有输出和相关脚本，再按交付物类型调用 DOCX 或 HTML 专项 skill。
+先定位源材料、Excel 表格、模板、既有输出和相关脚本，再按交付物类型调用 Excel、DOCX 或 HTML 专项 skill。
 成品只面向招标审核人员、评标专家和采购方用户，不得出现提示词、内部过程、subagent 分工、脚本记录或“根据某文档/根据上下文”等来源泄露。
 每个功能点必须通过一致性矩阵：实现路径、核心流程、功能点描述、设计图/功能图说明和子分点必须描述同一能力。
 正式标书图默认黑白/灰度，图中不要嵌入题注，题注必须由 Word Caption 样式生成并按章节编号。
