@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bid Agent DOCX Writing"
+  short_description: "Write DOCX bid sections with styles, numbering, captions, and figures"
+  default_prompt: "Use $bid-agent-docx-writing to draft or revise bid-response DOCX sections while preserving template styles, heading numbering, captions, and figure rules."

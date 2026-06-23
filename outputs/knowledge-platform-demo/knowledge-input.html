@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识入库与处理 - 政务知识中台</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .upload-zone .upload-icon svg { width: 48px; height: 48px; }
+    .task-progress { display: flex; align-items: center; gap: 8px; }
+    .task-progress .progress-bar { width: 80px; flex-shrink: 0; }
+    .task-progress .progress-text { font-size: 12px; color: var(--ink-light); white-space: nowrap; }
+    .audio-task-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--gray-border); }
+    .audio-task-row:last-child { border-bottom: none; }
+    .audio-task-info { flex: 1; min-width: 0; }
+    .audio-task-info .file-name { font-size: 13px; color: var(--ink); margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .audio-task-info .file-meta { font-size: 12px; color: var(--gray-text); }
+    .audio-task-progress { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .audio-task-progress .progress-bar { width: 100px; }
+    .slice-option { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--gray-border); border-radius: var(--radius); margin-bottom: 8px; cursor: pointer; transition: all .15s; }
+    .slice-option:hover { border-color: var(--blue); }
+    .slice-option.selected { border-color: var(--blue); background: var(--blue-light); }
+    .slice-option input[type="radio"] { accent-color: var(--blue); }
+    .slice-option label { cursor: pointer; font-size: 13px; color: var(--ink); }
+    .upload-formats { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
+    .upload-formats .format-badge { background: var(--blue-light); color: var(--blue); padding: 2px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+    .slice-summary { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 16px; }
+    .slice-summary .slice-summary-item { display: flex; flex-direction: column; }
+    .slice-summary .slice-summary-item .sum-label { font-size: 12px; color: var(--gray-text); }
+    .slice-summary .slice-summary-item .sum-value { font-size: 16px; font-weight: 600; color: var(--navy); }
+    .inline-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
+    .time-remaining { font-size: 12px; color: var(--gray-text); white-space: nowrap; }
+    .progress-bar .fill.gray { background: #9ca3af; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 顶部栏 ===== -->
+  <div class="top-bar">
+    <div class="logo">政务知识中台</div>
+    <div class="sys-info">
+      <span>部门：省水利厅信息中心</span>
+      <span>日期：2026-06-11</span>
+      <span>管理员：张建国</span>
+    </div>
+  </div>
+
+  <!-- ===== 子导航 ===== -->
+  <div class="sub-nav">
+    <a href="index.html">总览工作台</a>
+    <a href="knowledge-input.html" class="active">知识入库与处理</a>
+    <a href="knowledge-expert.html">专家知识中心</a>
+    <a href="knowledge-collection.html">文档知识归集</a>
+    <a href="knowledge-search.html">知识检索与问答</a>
+    <a href="knowledge-permission.html">权限管理</a>
+  </div>
+
+  <!-- ===== 页面主体 ===== -->
+  <div class="page">
+
+    <!-- 页面标题 -->
+    <div class="page-header">
+      <h2>知识入库与处理</h2>
+      <div class="breadcrumb">知识中台 / 知识入库与处理</div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="stat-row">
+      <div class="stat-card stat-ok">
+        <div class="stat-label">文档类知识</div>
+        <div class="stat-value">3,421</div>
+        <div class="stat-sub">含 PDF、Word、Excel 格式</div>
+      </div>
+      <div class="stat-card stat-ok">
+        <div class="stat-label">音频类知识</div>
+        <div class="stat-value">1,208</div>
+        <div class="stat-sub">含 MP3、WAV、FLAC 格式</div>
+      </div>
+      <div class="stat-card stat-ok">
+        <div class="stat-label">视频类知识</div>
+        <div class="stat-value">1,203</div>
+        <div class="stat-sub">含 MP4、AVI、MOV 格式</div>
+      </div>
+      <div class="stat-card stat-warn">
+        <div class="stat-label">异常待处理</div>
+        <div class="stat-value">8</div>
+        <div class="stat-sub">需人工复核或重新上传</div>
+      </div>
+    </div>
+
+    <!-- 知识上传区 -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3>知识上传</h3>
+        <span class="panel-action">上传记录</span>
+      </div>
+      <div class="panel-body">
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="14" width="32" height="28" rx="3" stroke="#9ca3af" stroke-width="2" fill="none"/>
+              <path d="M24 22v12M18 28l6-6 6 6" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 14l3-6h10l3 6" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>将文件拖拽到此区域，或 <strong>点击此处选择文件</strong></p>
+          <div class="upload-formats">
+            <span class="format-badge">PDF</span>
+            <span class="format-badge">Word</span>
+            <span class="format-badge">Excel</span>
+            <span class="format-badge">MP3</span>
+            <span class="format-badge">MP4</span>
+            <span class="format-badge">WAV</span>
+            <span class="format-badge">AVI</span>
+            <span class="format-badge">FLAC</span>
+          </div>
+          <p class="upload-hint" style="margin-top:8px;">支持批量上传，单个文件最大 500MB，上传后自动进入处理队列</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 入库任务列表 -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3>入库任务列表</h3>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <span class="status-dot green"></span><span style="font-size:12px;color:var(--ink-light);">运行中 3</span>
+          <span class="status-dot amber"></span><span style="font-size:12px;color:var(--ink-light);">排队中 2</span>
+          <span class="status-dot red"></span><span style="font-size:12px;color:var(--ink-light);">异常 2</span>
+          <span class="status-dot gray"></span><span style="font-size:12px;color:var(--ink-light);">已完成 5</span>
+        </div>
+      </div>
+      <div class="panel-body no-pad" style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>任务编号</th>
+              <th>文件名</th>
+              <th>类型</th>
+              <th>大小</th>
+              <th>上传人</th>
+              <th>知识库归属</th>
+              <th>上传时间</th>
+              <th>处理状态</th>
+              <th>进度</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">RW20260611001</td>
+              <td>省水利厅2025年度工作总结.docx</td>
+              <td><span class="tag tag-blue">文档</span></td>
+              <td>2.4 MB</td>
+              <td>张建国</td>
+              <td>厅机关制度库</td>
+              <td>2026-06-11 09:15</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill green" style="width:100%;"></div></div><span class="progress-text">100%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260611002</td>
+              <td>防汛抗旱应急预案（修订版）.pdf</td>
+              <td><span class="tag tag-blue">文档</span></td>
+              <td>5.1 MB</td>
+              <td>李红梅</td>
+              <td>应急管理知识库</td>
+              <td>2026-06-11 08:42</td>
+              <td><span class="tag tag-amber">处理中</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill blue" style="width:82%;"></div></div><span class="progress-text">82%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260611003</td>
+              <td>全省水利工程普查数据汇总.xlsx</td>
+              <td><span class="tag tag-blue">文档</span></td>
+              <td>8.7 MB</td>
+              <td>王永强</td>
+              <td>工程管理知识库</td>
+              <td>2026-06-11 08:30</td>
+              <td><span class="tag tag-amber">处理中</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill blue" style="width:45%;"></div></div><span class="progress-text">45%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260610042</td>
+              <td>防汛指挥调度录音_0610.mp3</td>
+              <td><span class="tag tag-blue">音频</span></td>
+              <td>48.7 MB</td>
+              <td>刘志刚</td>
+              <td>防汛调度知识库</td>
+              <td>2026-06-10 16:22</td>
+              <td><span class="tag tag-amber">处理中</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill blue" style="width:55%;"></div></div><span class="progress-text">55%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260610038</td>
+              <td>城市内涝应急演练录像.mp4</td>
+              <td><span class="tag tag-blue">视频</span></td>
+              <td>386.5 MB</td>
+              <td>陈卫东</td>
+              <td>应急演练知识库</td>
+              <td>2026-06-10 14:50</td>
+              <td><span class="tag tag-amber">处理中</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill blue" style="width:72%;"></div></div><span class="progress-text">72%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260610035</td>
+              <td>河湖管理条例实施细则.pdf</td>
+              <td><span class="tag tag-blue">文档</span></td>
+              <td>1.8 MB</td>
+              <td>张建国</td>
+              <td>法规制度库</td>
+              <td>2026-06-10 11:08</td>
+              <td><span class="tag tag-red">异常</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill red" style="width:34%;"></div></div><span class="progress-text">文件解析失败</span></div>
+              </td>
+              <td>
+                <a href="#" class="btn btn-outline btn-sm">查看</a>
+                <a href="#" class="btn btn-danger btn-sm" style="margin-left:4px;">重试</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260610031</td>
+              <td>水利工程验收标准规范2025版.doc</td>
+              <td><span class="tag tag-blue">文档</span></td>
+              <td>3.2 MB</td>
+              <td>李红梅</td>
+              <td>工程管理知识库</td>
+              <td>2026-06-10 09:45</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill green" style="width:100%;"></div></div><span class="progress-text">100%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260609027</td>
+              <td>水资源调度会议录音_0609.wav</td>
+              <td><span class="tag tag-blue">音频</span></td>
+              <td>62.3 MB</td>
+              <td>刘志刚</td>
+              <td>水资源管理库</td>
+              <td>2026-06-09 15:20</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill green" style="width:100%;"></div></div><span class="progress-text">100%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260609022</td>
+              <td>水库大坝安全监测数据报告.xlsx</td>
+              <td><span class="tag tag-blue">文档</span></td>
+              <td>12.6 MB</td>
+              <td>王永强</td>
+              <td>工程管理知识库</td>
+              <td>2026-06-09 10:33</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill green" style="width:100%;"></div></div><span class="progress-text">100%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260609018</td>
+              <td>山洪灾害防御培训视频.mp4</td>
+              <td><span class="tag tag-blue">视频</span></td>
+              <td>521.8 MB</td>
+              <td>陈卫东</td>
+              <td>培训知识库</td>
+              <td>2026-06-09 09:12</td>
+              <td><span class="tag tag-amber">排队中</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill gray" style="width:0%;"></div></div><span class="progress-text">排队</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260608041</td>
+              <td>全省河湖名录汇编（2025版）.pdf</td>
+              <td><span class="tag tag-blue">文档</span></td>
+              <td>15.4 MB</td>
+              <td>李红梅</td>
+              <td>河湖管理库</td>
+              <td>2026-06-08 16:55</td>
+              <td><span class="tag tag-red">异常</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill red" style="width:61%;"></div></div><span class="progress-text">结构化失败</span></div>
+              </td>
+              <td>
+                <a href="#" class="btn btn-outline btn-sm">查看</a>
+                <a href="#" class="btn btn-danger btn-sm" style="margin-left:4px;">重试</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="mono">RW20260608036</td>
+              <td>水土保持规划方案（2026-2030）.docx</td>
+              <td><span class="tag tag-blue">文档</span></td>
+              <td>4.9 MB</td>
+              <td>张建国</td>
+              <td>水土保持知识库</td>
+              <td>2026-06-08 14:28</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td>
+                <div class="task-progress"><div class="progress-bar"><div class="fill green" style="width:100%;"></div></div><span class="progress-text">100%</span></div>
+              </td>
+              <td><a href="#" class="btn btn-outline btn-sm">查看</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 音频转写与视频理解 两栏 -->
+    <div class="two-col">
+
+      <!-- 左：音频转写进度 -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>音频转写进度</h3>
+          <span style="font-size:12px;color:var(--gray-text);">进行中 3 项</span>
+        </div>
+        <div class="panel-body">
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">防汛指挥调度录音_0611.mp3</div>
+              <div class="file-meta">时长 42:18 &nbsp;|&nbsp; 上传人：刘志刚 &nbsp;|&nbsp; 知识库：防汛调度知识库</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill blue" style="width:35%;"></div></div>
+              <span class="progress-text">35%</span>
+              <span class="time-remaining">预计剩余 8分钟</span>
+            </div>
+          </div>
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">全省水利工作会议录音_0610.mp3</div>
+              <div class="file-meta">时长 1:15:42 &nbsp;|&nbsp; 上传人：李红梅 &nbsp;|&nbsp; 知识库：厅机关制度库</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill blue" style="width:68%;"></div></div>
+              <span class="progress-text">68%</span>
+              <span class="time-remaining">预计剩余 12分钟</span>
+            </div>
+          </div>
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">河湖治理专家论证会录音_0609.wav</div>
+              <div class="file-meta">时长 58:05 &nbsp;|&nbsp; 上传人：王永强 &nbsp;|&nbsp; 知识库：河湖管理库</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill blue" style="width:90%;"></div></div>
+              <span class="progress-text">90%</span>
+              <span class="time-remaining">预计剩余 3分钟</span>
+            </div>
+          </div>
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">水库安全度汛专题汇报_0608.mp3</div>
+              <div class="file-meta">时长 33:20 &nbsp;|&nbsp; 上传人：刘志刚 &nbsp;|&nbsp; 知识库：工程管理知识库</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill green" style="width:100%;"></div></div>
+              <span class="progress-text">100%</span>
+              <span class="time-remaining">转写完成</span>
+            </div>
+          </div>
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">农村饮水安全调研访谈_0607.mp3</div>
+              <div class="file-meta">时长 25:48 &nbsp;|&nbsp; 上传人：张建国 &nbsp;|&nbsp; 知识库：农村水利库</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill green" style="width:100%;"></div></div>
+              <span class="progress-text">100%</span>
+              <span class="time-remaining">转写完成</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：视频理解任务 -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>视频理解任务</h3>
+          <span style="font-size:12px;color:var(--gray-text);">进行中 2 项</span>
+        </div>
+        <div class="panel-body">
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">城市内涝应急演练录像.mp4</div>
+              <div class="file-meta">时长 52:40 &nbsp;|&nbsp; 上传人：陈卫东</div>
+              <div class="file-meta">理解维度：场景识别 / 流程提取 / 人员动作分析</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill blue" style="width:72%;"></div></div>
+              <span class="progress-text">72%</span>
+              <span class="time-remaining">预计剩余 15分钟</span>
+            </div>
+          </div>
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">水利工程BIM模型讲解录屏.mp4</div>
+              <div class="file-meta">时长 38:15 &nbsp;|&nbsp; 上传人：王永强</div>
+              <div class="file-meta">理解维度：结构识别 / 施工流程提取 / 关键节点标注</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill blue" style="width:48%;"></div></div>
+              <span class="progress-text">48%</span>
+              <span class="time-remaining">预计剩余 19分钟</span>
+            </div>
+          </div>
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">防汛应急演练实操录像_0608.mov</div>
+              <div class="file-meta">时长 1:08:22 &nbsp;|&nbsp; 上传人：刘志刚</div>
+              <div class="file-meta">理解维度：流程合规检测 / 设备操作识别 / 指挥链分析</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill green" style="width:100%;"></div></div>
+              <span class="progress-text">100%</span>
+              <span class="time-remaining">理解完成</span>
+            </div>
+          </div>
+          <div class="audio-task-row">
+            <div class="audio-task-info">
+              <div class="file-name">水利工程事故案例分析视频.avi</div>
+              <div class="file-meta">时长 45:30 &nbsp;|&nbsp; 上传人：陈卫东</div>
+              <div class="file-meta">理解维度：事件时序分析 / 因果链提取 / 处置措施识别</div>
+            </div>
+            <div class="audio-task-progress">
+              <div class="progress-bar"><div class="fill green" style="width:100%;"></div></div>
+              <span class="progress-text">100%</span>
+              <span class="time-remaining">理解完成</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 知识切片配置面板 -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3>知识切片配置</h3>
+        <span class="panel-action">切片策略管理</span>
+      </div>
+      <div class="panel-body">
+        <!-- 切片规则选择 -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;">
+          <div class="slice-option selected">
+            <input type="radio" name="sliceRule" value="clause" id="rule-clause" checked>
+            <label for="rule-clause">
+              <strong>按条款切片</strong>
+              <div style="font-size:11px;color:var(--gray-text);margin-top:2px;">适用于法规、制度、标准类文档</div>
+            </label>
+          </div>
+          <div class="slice-option">
+            <input type="radio" name="sliceRule" value="case" id="rule-case">
+            <label for="rule-case">
+              <strong>按案例要素切片</strong>
+              <div style="font-size:11px;color:var(--gray-text);margin-top:2px;">适用于案例、报告、事件记录</div>
+            </label>
+          </div>
+          <div class="slice-option">
+            <input type="radio" name="sliceRule" value="step" id="rule-step">
+            <label for="rule-step">
+              <strong>按步骤节点切片</strong>
+              <div style="font-size:11px;color:var(--gray-text);margin-top:2px;">适用于流程、操作手册、培训视频</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 切片汇总 -->
+        <div class="slice-summary">
+          <div class="slice-summary-item">
+            <span class="sum-label">累计切片总数</span>
+            <span class="sum-value">26,847</span>
+          </div>
+          <div class="slice-summary-item">
+            <span class="sum-label">今日切片</span>
+            <span class="sum-value">342</span>
+          </div>
+          <div class="slice-summary-item">
+            <span class="sum-label">活跃切片规则</span>
+            <span class="sum-value">3</span>
+          </div>
+          <div class="slice-summary-item">
+            <span class="sum-label">待人工复核切片</span>
+            <span class="sum-value" style="color:var(--amber);">47</span>
+          </div>
+        </div>
+
+        <!-- 最近切片记录 -->
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>切片编号</th>
+              <th>源文件</th>
+              <th>切片规则</th>
+              <th>切片数量</th>
+              <th>目标知识库</th>
+              <th>完成时间</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">SP20260611003</td>
+              <td>省水利厅2025年度工作总结.docx</td>
+              <td><span class="tag tag-gray">按条款</span></td>
+              <td>24</td>
+              <td>厅机关制度库</td>
+              <td>2026-06-11 10:32</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td><a href="#" class="btn btn-outline btn-sm">详情</a></td>
+            </tr>
+            <tr>
+              <td class="mono">SP20260611002</td>
+              <td>防汛抗旱应急预案（修订版）.pdf</td>
+              <td><span class="tag tag-gray">按条款</span></td>
+              <td>38</td>
+              <td>应急管理知识库</td>
+              <td>2026-06-11 09:45</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td><a href="#" class="btn btn-outline btn-sm">详情</a></td>
+            </tr>
+            <tr>
+              <td class="mono">SP20260611001</td>
+              <td>城市内涝应急演练录像.mp4</td>
+              <td><span class="tag tag-gray">按步骤节点</span></td>
+              <td>16</td>
+              <td>应急演练知识库</td>
+              <td>2026-06-11 08:18</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td><a href="#" class="btn btn-outline btn-sm">详情</a></td>
+            </tr>
+            <tr>
+              <td class="mono">SP20260610015</td>
+              <td>水库安全度汛专题汇报_0608.mp3</td>
+              <td><span class="tag tag-gray">按案例要素</span></td>
+              <td>12</td>
+              <td>工程管理知识库</td>
+              <td>2026-06-10 17:20</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td><a href="#" class="btn btn-outline btn-sm">详情</a></td>
+            </tr>
+            <tr>
+              <td class="mono">SP20260610014</td>
+              <td>山洪灾害防御培训视频.mp4</td>
+              <td><span class="tag tag-gray">按步骤节点</span></td>
+              <td>21</td>
+              <td>培训知识库</td>
+              <td>2026-06-10 16:05</td>
+              <td><span class="tag tag-amber">人工复核中</span></td>
+              <td><a href="#" class="btn btn-outline btn-sm">复核</a></td>
+            </tr>
+            <tr>
+              <td class="mono">SP20260610012</td>
+              <td>水资源调度会议录音_0609.wav</td>
+              <td><span class="tag tag-gray">按案例要素</span></td>
+              <td>9</td>
+              <td>水资源管理库</td>
+              <td>2026-06-10 14:38</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td><a href="#" class="btn btn-outline btn-sm">详情</a></td>
+            </tr>
+            <tr>
+              <td class="mono">SP20260610008</td>
+              <td>水利工程事故案例分析视频.avi</td>
+              <td><span class="tag tag-gray">按案例要素</span></td>
+              <td>15</td>
+              <td>案例知识库</td>
+              <td>2026-06-10 11:52</td>
+              <td><span class="tag tag-green">已完成</span></td>
+              <td><a href="#" class="btn btn-outline btn-sm">详情</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

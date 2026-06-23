@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bid DOCX Feature Figure Workflow"
+  short_description: "Insert and verify feature screenshots near DOCX requirements"
+  default_prompt: "Use $bid-docx-feature-figure-workflow to place screenshots near DOCX functional requirements with red boxes, captions, adjacency, and validation reports."

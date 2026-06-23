@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bid Delivery Quality Gate"
+  short_description: "Route and verify combined bid deliverables across DOCX, HTML, diagrams, and review"
+  default_prompt: "Use $bid-delivery-quality-gate as the main entry for bid deliverables, clarify the required gates, route to specialty skills, and verify before delivery."

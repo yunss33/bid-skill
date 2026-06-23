@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专家知识中心 - 政务知识中台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Top Bar ===== -->
+<header class="top-bar">
+  <div class="logo">政务知识中台</div>
+  <div class="sys-info">
+    <span>部门：政策研究与数据管理处</span>
+    <span>日期：2026-06-11</span>
+    <span>管理员：陈卫国</span>
+  </div>
+</header>
+
+<!-- ===== Sub Navigation ===== -->
+<nav class="sub-nav">
+  <a href="index.html">总览工作台</a>
+  <a href="knowledge-input.html">知识入库与处理</a>
+  <a href="knowledge-expert.html" class="active">专家知识中心</a>
+  <a href="knowledge-collection.html">文档知识归集</a>
+  <a href="knowledge-search.html">知识检索与问答</a>
+  <a href="knowledge-permission.html">权限管理</a>
+</nav>
+
+<!-- ===== Page Content ===== -->
+<main class="page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h2>专家知识中心</h2>
+    <div class="breadcrumb">知识中台 / 专家知识中心</div>
+  </div>
+
+  <!-- Stat Cards Row -->
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-label">认证专家数</div>
+      <div class="stat-value">38<span style="font-size:14px;font-weight:400;color:var(--ink-light);">人</span></div>
+      <div class="stat-sub">覆盖 5 大业务领域</div>
+    </div>
+    <div class="stat-card stat-warn">
+      <div class="stat-label">待审核申请</div>
+      <div class="stat-value">5<span style="font-size:14px;font-weight:400;color:var(--ink-light);">人</span></div>
+      <div class="stat-sub">含新申请 3 人、延续审核 2 人</div>
+    </div>
+    <div class="stat-card stat-ok">
+      <div class="stat-label">本月审核通过率</div>
+      <div class="stat-value">92.1<span style="font-size:14px;font-weight:400;color:var(--ink-light);">%</span></div>
+      <div class="stat-sub">较上月 +1.3 个百分点</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">专家知识贡献量</div>
+      <div class="stat-value">1,247<span style="font-size:14px;font-weight:400;color:var(--ink-light);">条</span></div>
+      <div class="stat-sub">本月新增 86 条</div>
+    </div>
+  </div>
+
+  <!-- Expert List Table -->
+  <div class="panel">
+    <div class="panel-header">
+      <h3>认证专家列表</h3>
+      <span style="font-size:12px;color:var(--gray-text);">共 38 人，当前展示最近活跃专家</span>
+    </div>
+    <div class="panel-body no-pad">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>姓名</th>
+            <th>研究领域</th>
+            <th>职称</th>
+            <th>认证状态</th>
+            <th>知识贡献数</th>
+            <th>被引用数</th>
+            <th>加入时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>张建国</td>
+            <td><span class="tag tag-blue">政策法规</span></td>
+            <td>研究员</td>
+            <td><span class="tag tag-green">已认证</span></td>
+            <td>187</td>
+            <td>1,253</td>
+            <td>2023-04-12</td>
+            <td><a class="tag tag-blue" href="#">详情</a></td>
+          </tr>
+          <tr>
+            <td>王思远</td>
+            <td><span class="tag tag-blue">信息技术</span></td>
+            <td>教授级高工</td>
+            <td><span class="tag tag-green">已认证</span></td>
+            <td>203</td>
+            <td>1,421</td>
+            <td>2022-11-20</td>
+            <td><a class="tag tag-blue" href="#">详情</a></td>
+          </tr>
+          <tr>
+            <td>李明华</td>
+            <td><span class="tag tag-blue">行政审批</span></td>
+            <td>高级工程师</td>
+            <td><span class="tag tag-green">已认证</span></td>
+            <td>156</td>
+            <td>987</td>
+            <td>2023-06-08</td>
+            <td><a class="tag tag-blue" href="#">详情</a></td>
+          </tr>
+          <tr>
+            <td>陈丽芬</td>
+            <td><span class="tag tag-blue">财务管理</span></td>
+            <td>高级会计师</td>
+            <td><span class="tag tag-amber">待审核</span></td>
+            <td>89</td>
+            <td>534</td>
+            <td>2024-08-15</td>
+            <td><a class="tag tag-blue" href="#">审核</a></td>
+          </tr>
+          <tr>
+            <td>赵志强</td>
+            <td><span class="tag tag-blue">公共安全</span></td>
+            <td>副研究员</td>
+            <td><span class="tag tag-red">已过期</span></td>
+            <td>112</td>
+            <td>678</td>
+            <td>2023-02-28</td>
+            <td><a class="tag tag-amber" href="#">续期</a></td>
+          </tr>
+          <tr>
+            <td>周文博</td>
+            <td><span class="tag tag-blue">政策法规</span></td>
+            <td>副教授</td>
+            <td><span class="tag tag-green">已认证</span></td>
+            <td>145</td>
+            <td>856</td>
+            <td>2023-09-05</td>
+            <td><a class="tag tag-blue" href="#">详情</a></td>
+          </tr>
+          <tr>
+            <td>刘雅琴</td>
+            <td><span class="tag tag-blue">信息技术</span></td>
+            <td>高级工程师</td>
+            <td><span class="tag tag-green">已认证</span></td>
+            <td>132</td>
+            <td>745</td>
+            <td>2023-07-18</td>
+            <td><a class="tag tag-blue" href="#">详情</a></td>
+          </tr>
+          <tr>
+            <td>钱国栋</td>
+            <td><span class="tag tag-blue">行政审批</span></td>
+            <td>处长</td>
+            <td><span class="tag tag-green">已认证</span></td>
+            <td>98</td>
+            <td>512</td>
+            <td>2024-01-10</td>
+            <td><a class="tag tag-blue" href="#">详情</a></td>
+          </tr>
+          <tr>
+            <td>吴明辉</td>
+            <td><span class="tag tag-blue">财务管理</span></td>
+            <td>高级经济师</td>
+            <td><span class="tag tag-green">已认证</span></td>
+            <td>76</td>
+            <td>389</td>
+            <td>2024-03-22</td>
+            <td><a class="tag tag-blue" href="#">详情</a></td>
+          </tr>
+          <tr>
+            <td>郑雪梅</td>
+            <td><span class="tag tag-blue">政策法规</span></td>
+            <td>副研究员</td>
+            <td><span class="tag tag-amber">待审核</span></td>
+            <td>42</td>
+            <td>156</td>
+            <td>2024-11-05</td>
+            <td><a class="tag tag-blue" href="#">审核</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Two Column: Review Management -->
+  <div class="two-col">
+
+    <!-- Left: Pending Review List -->
+    <div class="panel">
+      <div class="panel-header">
+        <h3>待审核知识</h3>
+        <span style="font-size:12px;color:var(--gray-text);">共 8 条待处理</span>
+      </div>
+      <div class="panel-body no-pad">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>知识标题</th>
+              <th>提交人</th>
+              <th>所属领域</th>
+              <th>提交时间</th>
+              <th>审核状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>《优化营商环境条例实施细则解读》</td>
+              <td>刘晓东</td>
+              <td><span class="tag tag-blue">政策法规</span></td>
+              <td>2026-06-08 15:22</td>
+              <td><span class="tag tag-amber">待审核</span></td>
+              <td>
+                <a class="tag tag-green" href="#">通过</a>
+                <a class="tag tag-red" href="#" style="margin-left:4px;">退回</a>
+              </td>
+            </tr>
+            <tr>
+              <td>《政务数据共享交换技术规范》</td>
+              <td>杨建国</td>
+              <td><span class="tag tag-blue">信息技术</span></td>
+              <td>2026-06-09 09:14</td>
+              <td><span class="tag tag-amber">待审核</span></td>
+              <td>
+                <a class="tag tag-green" href="#">通过</a>
+                <a class="tag tag-red" href="#" style="margin-left:4px;">退回</a>
+              </td>
+            </tr>
+            <tr>
+              <td>《政府采购质疑和投诉办法释义》</td>
+              <td>孙丽华</td>
+              <td><span class="tag tag-blue">财务管理</span></td>
+              <td>2026-06-07 10:08</td>
+              <td><span style="padding:2px 8px;border-radius:4px;font-size:12px;background:#ecfdf5;color:#16a34a;">一审通过</span></td>
+              <td>
+                <a class="tag tag-green" href="#">通过</a>
+                <a class="tag tag-red" href="#" style="margin-left:4px;">退回</a>
+              </td>
+            </tr>
+            <tr>
+              <td>《应急管理信息化建设指南》</td>
+              <td>马文强</td>
+              <td><span class="tag tag-blue">公共安全</span></td>
+              <td>2026-06-10 16:45</td>
+              <td><span class="tag tag-amber">待审核</span></td>
+              <td>
+                <a class="tag tag-green" href="#">通过</a>
+                <a class="tag tag-red" href="#" style="margin-left:4px;">退回</a>
+              </td>
+            </tr>
+            <tr>
+              <td>《行政许可标准化操作手册》</td>
+              <td>黄志远</td>
+              <td><span class="tag tag-blue">行政审批</span></td>
+              <td>2026-06-09 14:20</td>
+              <td><span style="padding:2px 8px;border-radius:4px;font-size:12px;background:#fef2f2;color:#dc2626;">一审退回</span></td>
+              <td>
+                <a class="tag tag-green" href="#">通过</a>
+                <a class="tag tag-red" href="#" style="margin-left:4px;">退回</a>
+              </td>
+            </tr>
+            <tr>
+              <td>《财政专项资金绩效评价指引》</td>
+              <td>何美兰</td>
+              <td><span class="tag tag-blue">财务管理</span></td>
+              <td>2026-06-06 11:32</td>
+              <td><span class="tag tag-amber">待审核</span></td>
+              <td>
+                <a class="tag tag-green" href="#">通过</a>
+                <a class="tag tag-red" href="#" style="margin-left:4px;">退回</a>
+              </td>
+            </tr>
+            <tr>
+              <td>《政务服务大厅运行管理规范》</td>
+              <td>梁建平</td>
+              <td><span class="tag tag-blue">行政审批</span></td>
+              <td>2026-06-10 08:55</td>
+              <td><span class="tag tag-amber">待审核</span></td>
+              <td>
+                <a class="tag tag-green" href="#">通过</a>
+                <a class="tag tag-red" href="#" style="margin-left:4px;">退回</a>
+              </td>
+            </tr>
+            <tr>
+              <td>《政务云平台安全防护技术要求》</td>
+              <td>邓国强</td>
+              <td><span class="tag tag-blue">信息技术</span></td>
+              <td>2026-06-08 17:10</td>
+              <td><span style="padding:2px 8px;border-radius:4px;font-size:12px;background:#ecfdf5;color:#16a34a;">一审通过</span></td>
+              <td>
+                <a class="tag tag-green" href="#">通过</a>
+                <a class="tag tag-red" href="#" style="margin-left:4px;">退回</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right: Review Statistics + Privacy De-identification -->
+    <div>
+      <!-- Review Statistics -->
+      <div class="panel" style="margin-bottom:20px;">
+        <div class="panel-header">
+          <h3>审核统计</h3>
+        </div>
+        <div class="panel-body">
+          <div class="stat-row" style="margin-bottom:14px;">
+            <div class="stat-card" style="box-shadow:none;border-color:var(--gray-border);">
+              <div class="stat-label">今日审核</div>
+              <div class="stat-value" style="font-size:24px;">12<span style="font-size:12px;font-weight:400;color:var(--ink-light);">条</span></div>
+            </div>
+            <div class="stat-card stat-ok" style="box-shadow:none;border-color:var(--gray-border);">
+              <div class="stat-label">通过</div>
+              <div class="stat-value" style="font-size:24px;">9<span style="font-size:12px;font-weight:400;color:var(--ink-light);">条</span></div>
+            </div>
+            <div class="stat-card stat-warn" style="box-shadow:none;border-color:var(--gray-border);">
+              <div class="stat-label">退回</div>
+              <div class="stat-value" style="font-size:24px;">3<span style="font-size:12px;font-weight:400;color:var(--ink-light);">条</span></div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--gray-border);padding-top:14px;">
+            <h4 style="font-size:13px;color:var(--ink-light);margin-bottom:8px;">审核效率趋势</h4>
+            <p style="font-size:13px;color:var(--ink);line-height:1.8;">
+              近 30 天平均审核耗时 <strong>4.2 小时</strong>，较上月缩短 0.8 小时。工作日审核高峰集中在 9:00-11:00 与 14:00-16:00 两个时段，平均响应时间分别为 3.6 小时和 3.9 小时。退回原因以"引用依据不充分"（41.2%）和"数据时效性过期"（28.7%）为主。本周审核员工作量分布：张建国 15 条、王思远 12 条、李明华 10 条、周文博 8 条。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy De-identification Configuration -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>隐私脱敏配置概览</h3>
+          <span style="font-size:12px;color:var(--gray-text);">当前生效规则 6 条</span>
+        </div>
+        <div class="panel-body no-pad">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>规则名称</th>
+                <th>适用类型</th>
+                <th>脱敏方式</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>公民身份号码脱敏</td>
+                <td><span class="tag tag-blue">个人隐私</span></td>
+                <td>保留前 6 后 4 位，中间星号替代</td>
+                <td><span class="tag tag-green">已生效</span></td>
+              </tr>
+              <tr>
+                <td>手机号码脱敏</td>
+                <td><span class="tag tag-blue">个人隐私</span></td>
+                <td>保留前 3 后 4 位，中间星号替代</td>
+                <td><span class="tag tag-green">已生效</span></td>
+              </tr>
+              <tr>
+                <td>电子邮箱脱敏</td>
+                <td><span class="tag tag-blue">个人隐私</span></td>
+                <td>保留首字符和域名，用户名星号替代</td>
+                <td><span class="tag tag-green">已生效</span></td>
+              </tr>
+              <tr>
+                <td>统一社会信用代码脱敏</td>
+                <td><span class="tag tag-blue">法人信息</span></td>
+                <td>保留前 8 后 4 位，中间星号替代</td>
+                <td><span class="tag tag-green">已生效</span></td>
+              </tr>
+              <tr>
+                <td>银行账号脱敏</td>
+                <td><span class="tag tag-blue">金融信息</span></td>
+                <td>仅保留后 4 位，其余星号替代</td>
+                <td><span class="tag tag-green">已生效</span></td>
+              </tr>
+              <tr>
+                <td>家庭住址脱敏</td>
+                <td><span class="tag tag-blue">个人隐私</span></td>
+                <td>保留省市区，详细地址星号替代</td>
+                <td><span class="tag tag-green">已生效</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Expert Leaderboard Top 8 -->
+  <div class="panel">
+    <div class="panel-header">
+      <h3>专家贡献排名 Top8</h3>
+      <span style="font-size:12px;color:var(--gray-text);">统计周期：近六个月，按采纳贡献数降序</span>
+    </div>
+    <div class="panel-body no-pad">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:50px;">排名</th>
+            <th>姓名</th>
+            <th>研究领域</th>
+            <th>贡献数</th>
+            <th>采纳率</th>
+            <th>采纳率进度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;color:var(--blue);">1</td>
+            <td>王思远</td>
+            <td><span class="tag tag-blue">信息技术</span></td>
+            <td>203</td>
+            <td>94.5%</td>
+            <td><div class="progress-bar"><div class="fill blue" style="width:94.5%;"></div></div></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--blue);">2</td>
+            <td>张建国</td>
+            <td><span class="tag tag-blue">政策法规</span></td>
+            <td>187</td>
+            <td>92.8%</td>
+            <td><div class="progress-bar"><div class="fill blue" style="width:92.8%;"></div></div></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:var(--blue);">3</td>
+            <td>李明华</td>
+            <td><span class="tag tag-blue">行政审批</span></td>
+            <td>156</td>
+            <td>91.3%</td>
+            <td><div class="progress-bar"><div class="fill blue" style="width:91.3%;"></div></div></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>周文博</td>
+            <td><span class="tag tag-blue">政策法规</span></td>
+            <td>145</td>
+            <td>89.7%</td>
+            <td><div class="progress-bar"><div class="fill blue" style="width:89.7%;"></div></div></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>刘雅琴</td>
+            <td><span class="tag tag-blue">信息技术</span></td>
+            <td>132</td>
+            <td>88.4%</td>
+            <td><div class="progress-bar"><div class="fill blue" style="width:88.4%;"></div></div></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>赵志强</td>
+            <td><span class="tag tag-blue">公共安全</span></td>
+            <td>112</td>
+            <td>87.2%</td>
+            <td><div class="progress-bar"><div class="fill blue" style="width:87.2%;"></div></div></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>钱国栋</td>
+            <td><span class="tag tag-blue">行政审批</span></td>
+            <td>98</td>
+            <td>85.9%</td>
+            <td><div class="progress-bar"><div class="fill blue" style="width:85.9%;"></div></div></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>陈丽芬</td>
+            <td><span class="tag tag-blue">财务管理</span></td>
+            <td>89</td>
+            <td>83.1%</td>
+            <td><div class="progress-bar"><div class="fill blue" style="width:83.1%;"></div></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Conflict Detection Panel -->
+  <div class="panel">
+    <div class="panel-header">
+      <h3>知识冲突检测</h3>
+      <span class="tag tag-amber" style="margin-left:8px;">3 条待处理</span>
+      <span style="font-size:12px;color:var(--gray-text);margin-left:8px;">近 7 天检测冲突 9 条，已解决 6 条</span>
+    </div>
+    <div class="panel-body no-pad">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>冲突标题</th>
+            <th>涉及知识条目</th>
+            <th>冲突类型</th>
+            <th>检测时间</th>
+            <th>处理状态</th>
+            <th>负责人</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>数据安全管理条款冲突</td>
+            <td>《数据安全管理办法》（2023版）与《个人信息保护条例》（2024版）</td>
+            <td><span class="tag tag-amber">新旧政策</span></td>
+            <td>2026-06-08 10:32</td>
+            <td><span class="tag tag-amber">处理中</span></td>
+            <td>张建国</td>
+          </tr>
+          <tr>
+            <td>行政审批流程规范冲突</td>
+            <td>市监局《企业登记审批流程规范》与发改委《投资项目审批流程标准》</td>
+            <td><span class="tag tag-red">跨部门</span></td>
+            <td>2026-06-07 14:15</td>
+            <td><span class="tag tag-green">已解决</span></td>
+            <td>李明华</td>
+          </tr>
+          <tr>
+            <td>政府采购限额标准差异</td>
+            <td>《政府采购货物和服务招标投标管理办法》与《集中采购目录及限额标准》（2026版）</td>
+            <td><span class="tag tag-amber">标准冲突</span></td>
+            <td>2026-06-09 09:22</td>
+            <td><span class="tag tag-amber">处理中</span></td>
+            <td>孙丽华</td>
+          </tr>
+          <tr>
+            <td>政务数据分类分级标准版本差异</td>
+            <td>《政务数据分类分级指南》v2.1 与 v2.3 中"敏感数据"定义范围</td>
+            <td><span class="tag tag-blue">版本差异</span></td>
+            <td>2026-06-05 16:48</td>
+            <td><span class="tag tag-green">已解决</span></td>
+            <td>王思远</td>
+          </tr>
+          <tr>
+            <td>应急响应预案内容重复</td>
+            <td>《突发事件应急预案管理办法》第 12 条与《应急指挥协调机制规范》第 8 条</td>
+            <td><span class="tag tag-red">内容重复</span></td>
+            <td>2026-06-10 08:55</td>
+            <td><span class="tag tag-amber">待处理</span></td>
+            <td>马文强</td>
+          </tr>
+          <tr>
+            <td>政务服务评价标准不一致</td>
+            <td>《政务服务评价工作指南》与《政务服务"好差评"管理办法》</td>
+            <td><span class="tag tag-amber">部门分歧</span></td>
+            <td>2026-06-06 11:20</td>
+            <td><span class="tag tag-green">已解决</span></td>
+            <td>周文博</td>
+          </tr>
+          <tr>
+            <td>电子证照法律效力说明冲突</td>
+            <td>《电子签名法》第 14 条与《政务电子证照管理办法》第 9 条</td>
+            <td><span class="tag tag-red">法律适用</span></td>
+            <td>2026-06-08 15:40</td>
+            <td><span class="tag tag-amber">处理中</span></td>
+            <td>张建国</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

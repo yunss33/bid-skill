@@ -1,0 +1,4 @@
+interface:
+  display_name: "Delivery Pipeline"
+  short_description: "Plan and persist multi-step bid delivery workflows"
+  default_prompt: "Use $delivery-pipeline to plan multi-step bid delivery work, persist intermediate artifacts, track progress, and support cross-session resumption."

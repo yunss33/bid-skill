@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML PPT"
+  short_description: "Create template-driven HTML slides, decks, and presentation pages"
+  default_prompt: "Use $html-ppt to create professional template-driven HTML presentations, slides, decks, keynote-style pages, or Xiaohongshu-style visual documents."

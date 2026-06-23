@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bid Writing Logic Enhancer"
+  short_description: "Turn drafts and prompt notes into formal bid prose with business logic"
+  default_prompt: "Use $bid-writing-logic-enhancer to rewrite or improve bid text so it has concrete business logic, formal reader-facing prose, and no internal labels."

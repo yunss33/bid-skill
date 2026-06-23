@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bid Semantic Decomposer"
+  short_description: "Decompose tender text into semantic topology, logic, and diagrams"
+  default_prompt: "Use $bid-semantic-decomposer to analyze tender text into semantic topology, grammatical logic, relationship diagrams, and downstream requirement evidence."

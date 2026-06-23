@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI UX Pro Max"
+  short_description: "Design and refine polished UI, UX flows, and design systems"
+  default_prompt: "Use $ui-ux-pro-max to design, critique, or refine UI/UX flows, information architecture, visual systems, component specs, and frontend implementation guidance."

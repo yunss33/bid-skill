@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bid Agent Feature Decomposer"
+  short_description: "Expand bid source text into requirement, design, and implementation prose"
+  default_prompt: "Use $bid-agent-feature-decomposer to expand bid source text into requirement understanding, design solution, function points, implementation details, and quality gates."

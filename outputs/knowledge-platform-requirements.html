@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>知识中台功能节点软件图需求清单</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --panel: #ffffff;
+      --ink: #17211b;
+      --muted: #65716a;
+      --line: #d8e1da;
+      --brand: #1f6f4a;
+      --brand-2: #0e4f66;
+      --warn: #9b5c1a;
+      --soft: #e7f1eb;
+      --chip: #edf3f6;
+      --shadow: 0 18px 45px rgba(31, 55, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(135deg, rgba(31,111,74,.09), transparent 34%),
+        linear-gradient(225deg, rgba(14,79,102,.08), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      border-right: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(14px);
+      overflow: auto;
+    }
+
+    main {
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    .brand {
+      margin-bottom: 22px;
+    }
+
+    .brand h1 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav button,
+    .toolbar button {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .nav button {
+      width: 100%;
+      padding: 11px 12px;
+      text-align: left;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav button:hover {
+      background: rgba(31,111,74,.08);
+    }
+
+    .nav button.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(31,111,74,.22);
+    }
+
+    .count {
+      min-width: 28px;
+      height: 24px;
+      padding: 0 8px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(0,0,0,.07);
+      font-size: 12px;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    .nav button.active .count {
+      background: rgba(255,255,255,.2);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 880px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 110px);
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--brand);
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 0 0 18px;
+    }
+
+    .search {
+      flex: 1;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.84);
+      border-radius: 8px;
+      padding: 0 14px;
+      font: inherit;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(31,111,74,.12);
+    }
+
+    .toolbar button {
+      height: 42px;
+      border-color: var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 0 14px;
+      color: var(--brand-2);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.9);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(231,241,235,.9), rgba(237,243,246,.8));
+    }
+
+    .card-head h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      background: var(--chip);
+      color: var(--brand-2);
+      font-size: 12px;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    .tag.urgent {
+      background: #fff1dd;
+      color: var(--warn);
+    }
+
+    .tag.pending {
+      background: #eef5f1;
+      color: var(--brand);
+    }
+
+    .card-body {
+      padding: 16px 18px 18px;
+    }
+
+    .card-body dl {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .card-body dt {
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .card-body dd {
+      margin: 0;
+      color: #2c3831;
+      line-height: 1.75;
+    }
+
+    .need-status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .empty {
+      display: none;
+      padding: 30px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.7);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .route {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(31,111,74,.08);
+      color: var(--muted);
+      font-size: 12px;
+      word-break: break-all;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      main { padding: 22px 16px; }
+      .hero { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .nav { grid-template-columns: 1fr; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .stats { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <section class="brand">
+        <h1>知识中台<br>软件图需求清单</h1>
+        <p>按功能模块拆分，每个功能节点对应一张软件说明图，供后续出图、插图和图题编排使用。</p>
+      </section>
+      <nav class="nav" id="moduleNav"></nav>
+      <div class="route" id="routeView"></div>
+    </aside>
+    <main>
+      <section class="hero">
+        <div>
+          <h2 id="pageTitle">全部模块</h2>
+          <p id="pageDesc">每个功能节点建议配一张软件图，图形类型以界面示意图、处理流程图、功能结构图和校验清单图为主，图题需紧贴图片下方并使用模板题注样式。</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="moduleCount">0</strong><span>功能模块</span></div>
+          <div class="stat"><strong id="featureCount">0</strong><span>功能节点</span></div>
+          <div class="stat"><strong id="imageCount">0</strong><span>建议配图</span></div>
+          <div class="stat"><strong id="pendingCount">0</strong><span>待出图</span></div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <input class="search" id="searchBox" placeholder="搜索模块、功能节点、图类型或图题关键词" />
+        <button id="resetBtn">显示全部</button>
+      </section>
+
+      <section class="grid" id="cardGrid"></section>
+      <section class="empty" id="emptyState">没有匹配到功能节点图片需求。</section>
+    </main>
+  </div>
+
+  <script>
+    const imageTypeRules = [
+      { keys: ["上传", "添加", "导入", "接入", "接收", "录入"], type: "软件界面示意图", focus: "展示知识入库入口、文件上传区、导入进度、模态分类和入库状态反馈。" },
+      { keys: ["识别", "抽取", "提取", "解析", "转写", "理解", "分段", "切片"], type: "智能处理流程图", focus: "展示从原始数据输入到结构化处理结果的完整处理步骤、算法节点和结果输出。" },
+      { keys: ["检索", "搜索", "查询", "问答", "图谱"], type: "检索问答界面图", focus: "展示搜索框、检索结果列表、答案卡片、关联推荐、溯源定位和知识图谱可视化。" },
+      { keys: ["生成", "输出", "导出", "发布"], type: "生成结果界面图", focus: "展示生成结果区、导出按钮、版本记录和人工编辑入口。" },
+      { keys: ["校验", "审核", "核对", "检查", "脱敏", "合规"], type: "校验清单界面图", focus: "展示校验项、通过/不通过状态、风险等级、问题定位和修改建议。" },
+      { keys: ["统计", "评估", "监控", "指标", "看板", "效能"], type: "统计分析看板图", focus: "展示统计指标卡片、趋势图表、维度筛选和对比分析视图。" },
+      { keys: ["权限", "授权", "角色", "安全", "隐私"], type: "权限配置界面图", focus: "展示权限对象列表、角色映射关系、权限矩阵配置区和权限生效范围。" },
+      { keys: ["配置", "模板", "规则", "策略", "标准", "映射"], type: "配置管理界面图", focus: "展示配置项表单、规则编辑器、模板库和配置生效预览。" },
+      { keys: ["流程", "拆解", "组装", "调试", "编排", "绑定", "推荐", "迁移"], type: "功能结构关系图", focus: "展示各功能模块之间的调用关系、数据流向和协作机制。" },
+      { keys: ["冲突", "纠偏", "勘误", "版本", "更新", "同步", "增量"], type: "数据管理流程图", focus: "展示数据变更触发、冲突检测、版本对比、增量更新和同步确认的完整流程。" }
+    ];
+
+    const modules = [
+      {
+        id: "knowledge-access-process",
+        name: "知识多模态接入与处理",
+        desc: "支持多模态知识的接入、处理、切片、向量化与溯源，覆盖音频ASR转写、视频多模态理解、智能分段切片、知识图谱构建等核心能力。",
+        features: [
+          {
+            name: "知识库管理（文档/音频/视频）",
+            description: "提供知识库内知识文档、音频、视频的添加、列表查询、删除及向量化异常重试功能。支持单个上传和批量导入，按模态分类管理，入库进度实时展示，对向量化处理异常的条目提供一键重试入口，保障入库流程的完整性。"
+          },
+          {
+            name: "知识处理配置",
+            description: "提供知识库层级和文档层级的知识处理配置功能，支持按需配置不同知识库和文档的处理策略、解析参数和质量要求。"
+          },
+          {
+            name: "音频转写处理",
+            description: "支持自动语音识别（ASR）能力，将会议录音、培训视频、访谈音频等语音内容实时转写为结构化文本，转写结果支持时间戳标注，与音视频文件的时间进度精准关联。支持通过关键词检索直接定位至音视频文件的具体时间进度，实现跳转播放与片段截取。"
+          },
+          {
+            name: "视频多模态理解",
+            description: "支持对视频文件进行多模态内容智能理解，可精准解析视频画面、语音、字幕等多维度信息；基于语音识别、画面语义分析、关键帧提取等能力，将视频中的语音内容自动转写为结构化文本，输出可编辑、可检索的文本内容，实现视频信息数字化沉淀，便于知识库检索、查阅与二次利用。"
+          },
+          {
+            name: "智能分段与切片",
+            description: "支持基于语义理解、段落结构、标题层级进行智能分段，同时支持自定义规则进行切片，适配不同政务文档类型的解析需求。对于政策法规类文档，可按条款层级进行切片；对于案例分析类文档，可按案件要素进行切片；对于流程指南类文档，可按步骤节点进行切片。"
+          },
+          {
+            name: "切片溯源定位",
+            description: "切片过程保留原始文档的上下文关联信息，支持片段溯源定位至原文具体位置，确保知识引用的完整性与准确性。用户查看任意知识片段时，系统均显示该片段在原始文档中的章节位置和上下文关系，支持一键跳转查看原文完整内容，确保基于切片生成的答案均可追溯到原始出处。"
+          },
+          {
+            name: "异常检测与自动重试",
+            description: "支持异常检测与自动重试机制，对解析失败或向量化异常的条目进行隔离告警与人工干预入口。异常条目被自动标记并列入异常处理队列，系统自动触发重试机制，重试仍失败的条目推送告警通知至知识管理员，提供人工检查和重新处理的入口，保障入库流程的完整性与可靠性。"
+          },
+          {
+            name: "向量管理与同步",
+            description: "提供向量删除、增加等功能，保障数据的一致性，提升问答的准确性与及时性。"
+          },
+          {
+            name: "智能标签管理",
+            description: "标签结果以列表形式展示，支持用户手动修改、增删与调整，兼顾自动化的效率和人工审核的准确性。"
+          },
+          {
+            name: "智能问答生成配置",
+            description: "支持根据知识片段智能生成该知识片段可回复的问题，支持手动修改与调整。"
+          },
+          {
+            name: "知识图谱问答",
+            description: "支持自然语言问句的语义解析与图谱路径查询，提供精准答案定位、关联知识推荐与多跳推理问答功能。用户以自然语言提出问题时，系统将问题转化为图谱查询语句，在知识图谱中沿关系路径进行多跳推理，返回精准答案和推理路径，同时推荐关联知识供用户扩展了解。"
+          },
+          {
+            name: "知识图谱增量更新",
+            description: "支持当底层知识库内容发生变更时，自动触发图谱节点与关系的增量更新，确保图谱与源数据的一致性。新增知识入库时，系统自动识别其中包含的实体和关系，将其增量添加至现有图谱；知识删除或更新时，相关图谱节点和关系同步删除或调整，保证知识图谱与实际知识库内容的实时同步。"
+          },
+          {
+            name: "检索质量评估",
+            description: "支持Top-1/Top-3/Top-K命中率、MRR（平均倒数排名）、召回率等核心指标，精准评估知识检索的准确性与覆盖完整性。系统自动计算各指标数值并以图表形式展示，支持按时间段、知识库、检索类型等维度进行对比分析。"
+          },
+          {
+            name: "RAG问答质量评估",
+            description: "支持忠实度、相关性、召回率、精确度、答案准确性等指标，全面评估RAG问答生成质量，确保政务问答输出的可信度。"
+          },
+          {
+            name: "性能监控与预警",
+            description: "支持采集检索耗时、生成耗时、端到端响应耗时等数据，监控系统运行效率，保障政务场景下的服务稳定性。性能指标以时间序列图展示变化趋势，支持设置性能阈值告警，当响应耗时超过预设阈值时自动触发预警。"
+          }
+        ]
+      },
+      {
+        id: "expert-knowledge-center",
+        name: "专家知识中心",
+        desc: "构建专家角色认证、高权重分发、知识纠偏权限与专家看板能力，实现专家知识的权威化管理和价值量化评估。",
+        features: [
+          {
+            name: "专家角色认证",
+            description: "支持按业务领域自定义专家席位，如政策法规、行政审批、信息技术、财务管理等，由管理员审核并授予专属认证标识，实现专家资质的数字化管理。认证专家在其专属领域内享有知识发布和审核的特权，认证标识在专家姓名旁显著展示，增强权威辨识度。"
+          },
+          {
+            name: "高权重分发",
+            description: "支持将专家维护的知识内容在搜索结果中高置顶，并附带\u201c权威认证\u201d可视化标识。当用户检索涉及某领域知识时，该领域认证专家发布或审核通过的知识内容自动获得更高的搜索排序权重，优先展示在搜索结果前列，确保权威知识的优先触达。"
+          },
+          {
+            name: "知识纠偏权限",
+            description: "支持专家对普通成员发布知识的标注、勘误及合并权限的功能，确保组织知识库内容的准确性与专业性。专家可对知识库中存在偏差或错误的内容进行勘误标注，提出修改建议，经审核后自动更新原知识内容，勘误记录全程留存。"
+          },
+          {
+            name: "专家看板",
+            description: "支持记录专家个人贡献度、知识被引用量及问答采纳率等核心指标的功能，形成专家价值量化评估体系。看板以可视化图表展示专家的知识贡献趋势和影响力排名，为专家激励和考核提供数据支撑。"
+          },
+          {
+            name: "审核管理",
+            description: "支持知识从创建、编辑到发布、下架的全流程审核管理，支持审核人员对待审知识进行逐条审阅，审核通过或退回修改。知识创建或编辑后自动进入审核流程，审核界面以对照视图展示修改前后的内容差异，审核人员可逐条填写审核意见，通过后知识正式发布生效，退回后知识编辑者可查看退回原因并重新修改提交。"
+          },
+          {
+            name: "审核标准与版本管理",
+            description: "支持进行知识多版本管理，允许版本切换，保障知识内容的实时性与准确性。已发布知识如需更新，修改后的版本须重新经过审核流程方可生效，审核期间原版本仍正常对外提供服务，确保知识更新过程中的服务连续性。"
+          },
+          {
+            name: "非标准名称识别",
+            description: "针对知识库内同一主体存在全称、简称、别名、俗称、缩写等多类表述形式不一致问题，提供从文档、图片、视频等数据中智能识别各类非标准名称的功能；支持建立统一名称映射规则库，可自定义配置别名、简称与标准全称的对应关系。支持批量导入名称映射规则、维护别名库，实现存储、检索、展示、导出全流程名称标准化识别与统一转换，消除名称歧义，保障知识库数据一致性、规范性与检索精准度。"
+          },
+          {
+            name: "知识冲突识别",
+            description: "提供同一知识库及跨知识库的知识冲突智能检测，分析新旧政策的差异并输出冲突整改建议，并推送至人工审核完成最终核验。"
+          },
+          {
+            name: "隐私策略配置与管理",
+            description: "支持自定义隐私数据类型，可配置身份证号、手机号、银行卡、住址、邮箱、公章、敏感关键词、企业机密信息等识别规则；可针对不同隐私类型分别配置脱敏规则，例如手机号中间4位掩码、身份证号隐藏中间8位等。"
+          },
+          {
+            name: "隐私知识脱敏处理",
+            description: "支持对政务文档中各类隐私知识的精准识别与脱敏；支持在保护数据隐私的同时适应不同问答场景需求，并确保脱敏数据保留业务逻辑完整性。"
+          },
+          {
+            name: "知识内容智能审核与处理",
+            description: "提供识别政务文档内容的智能审核功能，并输出知识审核结果，包括但不限于违禁内容的识别，将有疑义的内容推送至人工审核校验与处理。"
+          }
+        ]
+      },
+      {
+        id: "document-knowledge-collection",
+        name: "文档知识归集",
+        desc: "提供自定义字段模板、自动提取与人工审核修正能力，支持政务文档的结构化信息自动归集与测评优化闭环。",
+        features: [
+          {
+            name: "自定义字段模板",
+            description: "支持根据政务业务场景灵活定义需提取的结构化字段，包括但不限于合同金额、项目参数、有效期、责任主体、审批层级等。支持手动创建模板或上传示例文档由系统自动解析生成模板，用户可在模板编辑界面配置各字段的名称、数据类型、提取规则和校验规则，形成业务场景专属的字段提取模板。"
+          },
+          {
+            name: "自动提取",
+            description: "支持对上传的文档进行自动识别内容语义并提取匹配字段数据，完成结构化自动填充。系统基于配置的字段模板对文档进行语义分析，定位各字段对应的内容区域并提取数据，提取结果自动填充至结构化表单中，原始文档与提取结果关联存储，支持批量文档的一键提取，提升海量政务文件的处理效率。"
+          },
+          {
+            name: "测评工作流",
+            description: "支持测试集创建、批量测评运行、可视化报告生成等功能，形成\u201c测评—优化—验证\u201d闭环管理机制。运营人员可创建标准测试集，定期执行批量测评，系统自动生成可视化测评报告，呈现各指标的变化趋势和优化建议，支撑知识库运营人员的迭代优化决策。"
+          },
+          {
+            name: "政务系统对接",
+            description: "提供与现有政务系统的对接功能，支持定期获取或手动触发获取已梳理好的多模态知识，保证知识的时效性。"
+          }
+        ]
+      },
+      {
+        id: "knowledge-search-qa",
+        name: "知识检索与问答",
+        desc: "提供统一搜索界面、灵活检索策略配置与智能AI问答能力，支撑政务场景下的精准知识获取。",
+        features: [
+          {
+            name: "知识检索与问答",
+            description: "我方完全响应知识检索与问答建设需求，平台提供统一搜索界面、灵活检索策略配置与智能AI问答能力。用户可通过统一搜索入口进行多模态知识检索，系统基于语义理解和知识图谱提供精准答案，支持检索策略的自定义配置，满足不同政务场景的知识获取需求。"
+          }
+        ]
+      },
+      {
+        id: "knowledge-security-permission",
+        name: "知识安全与权限管理",
+        desc: "提供单一对象受控、多维度角色映射与权限组合矩阵能力，满足政务数据分级分类管理与最小权限原则的安全要求。",
+        features: [
+          {
+            name: "单一对象受控",
+            description: "支持对单个文档、单张图片、单段视频等独立知识对象进行精细化授权配置，打破\u201c全开或全关\u201d的粗放式管控模式。管理员可为每一份知识资产单独设置访问权限，不同知识对象之间的权限相互独立，确保敏感知识得到精细化的安全保障。"
+          },
+          {
+            name: "多维度角色映射",
+            description: "权限配置支持人员维度、部门、项目组、虚拟组织或特定岗位职级进行灵活映射，适配政务机构复杂的组织架构与业务协同场景。支持将多个人员、部门或组织单位组合为一个权限组进行统一授权管理，当人员岗位变动或部门调整时，权限随角色和组织关系自动调整，降低权限维护的复杂度。"
+          },
+          {
+            name: "权限组合矩阵",
+            description: "支持区分知识的所有权、管理权、协作权、使用权四类核心权限，满足政务数据分级分类管理与最小权限原则的安全要求。所有权控制知识的创建和删除权限，管理权控制知识的编辑和发布权限，协作权控制知识的评论和批注权限，使用权控制知识的查看和下载权限，四类权限可按需灵活组合配置。"
+          }
+        ]
+      }
+    ];
+
+    function requirementStatus(feature, imageType) {
+      const highRiskKeys = ["校验", "审核", "核对", "脱敏", "合规", "权限", "安全", "隐私"];
+      const dataKeys = ["上传", "添加", "导入", "接入", "识别", "抽取", "提取", "解析", "转写"];
+      const priority = highRiskKeys.some(key => feature.name.includes(key)) ? "高优先级"
+        : dataKeys.some(key => feature.name.includes(key)) ? "中高优先级"
+        : "常规优先级";
+      return {
+        status: "待绘制",
+        priority,
+        progress: "已列入需求清单，待设计软件图、核对图题、插入DOCX。",
+        acceptance: `${imageType}需能支撑功能点正文中的实现路径、核心流程、功能点描述和软件图说明，并与图题保持绑定。`
+      };
+    }
+
+    const route = {
+      parse() {
+        const hash = location.hash.replace(/^#/, "");
+        const params = new URLSearchParams(hash);
+        return {
+          module: params.get("module") || "all",
+          q: params.get("q") || ""
+        };
+      },
+      write(next) {
+        const params = new URLSearchParams();
+        if (next.module && next.module !== "all") params.set("module", next.module);
+        if (next.q) params.set("q", next.q);
+        const value = params.toString();
+        location.hash = value ? value : "module=all";
+      }
+    };
+
+    const catalog = {
+      allModules: modules,
+      allItems() {
+        return modules.flatMap(mod => mod.features.map((feature, index) => {
+          const rule = imageTypeRules.find(item => item.keys.some(key => feature.name.includes(key))) || {
+            type: "功能界面示意图",
+            focus: "展示功能入口、核心处理区、结果区和用户确认区。"
+          };
+          const status = requirementStatus(feature, rule.type);
+          return {
+            id: `${mod.id}-${index + 1}`,
+            moduleId: mod.id,
+            moduleName: mod.name,
+            feature: feature.name,
+            description: feature.description,
+            imageType: rule.type,
+            figureTitle: `图 ${mod.name}${feature.name}软件图`,
+            requirement: rule.focus,
+            status: status.status,
+            priority: status.priority,
+            progress: status.progress,
+            acceptance: status.acceptance,
+            route: `#module=${mod.id}&feature=${index + 1}`,
+            deliverable: "PNG/SVG均可，建议优先输出PNG用于DOCX插图；图题使用Caption样式并放在图片正下方。"
+          };
+        }));
+      }
+    };
+
+    const state = {
+      current: route.parse(),
+      items: catalog.allItems()
+    };
+
+    const els = {
+      nav: document.getElementById("moduleNav"),
+      grid: document.getElementById("cardGrid"),
+      empty: document.getElementById("emptyState"),
+      title: document.getElementById("pageTitle"),
+      desc: document.getElementById("pageDesc"),
+      moduleCount: document.getElementById("moduleCount"),
+      featureCount: document.getElementById("featureCount"),
+      imageCount: document.getElementById("imageCount"),
+      pendingCount: document.getElementById("pendingCount"),
+      search: document.getElementById("searchBox"),
+      reset: document.getElementById("resetBtn"),
+      routeView: document.getElementById("routeView")
+    };
+
+    function renderNav() {
+      const buttons = [
+        { id: "all", name: "全部模块", count: state.items.length },
+        ...modules.map(mod => ({ id: mod.id, name: mod.name, count: mod.features.length }))
+      ];
+      els.nav.innerHTML = buttons.map(item => `
+        <button class="${state.current.module === item.id ? "active" : ""}" data-module="${item.id}">
+          <span>${item.name}</span>
+          <span class="count">${item.count}</span>
+        </button>
+      `).join("");
+    }
+
+    function filteredItems() {
+      const q = state.current.q.trim().toLowerCase();
+      return state.items.filter(item => {
+        const moduleMatch = state.current.module === "all" || item.moduleId === state.current.module;
+        const queryText = `${item.moduleName} ${item.feature} ${item.imageType} ${item.figureTitle} ${item.requirement} ${item.description}`.toLowerCase();
+        return moduleMatch && (!q || queryText.includes(q));
+      });
+    }
+
+    function renderCards() {
+      const items = filteredItems();
+      els.grid.innerHTML = items.map(item => `
+        <article class="card">
+          <header class="card-head">
+            <h3>${item.feature}</h3>
+            <div class="meta">
+              <span class="tag">${item.moduleName}</span>
+              <span class="tag">${item.imageType}</span>
+              <span class="tag pending">${item.status}</span>
+              <span class="tag urgent">${item.priority}</span>
+            </div>
+          </header>
+          <div class="card-body">
+            <dl>
+              <div>
+                <dt>功能描述</dt>
+                <dd>${item.description}</dd>
+              </div>
+              <div>
+                <dt>需求情况</dt>
+                <dd>
+                  <div>${item.progress}</div>
+                  <div class="need-status">
+                    <span class="tag pending">${item.status}</span>
+                    <span class="tag urgent">${item.priority}</span>
+                    <span class="tag">路由：${item.route}</span>
+                  </div>
+                </dd>
+              </div>
+              <div>
+                <dt>建议图题</dt>
+                <dd>${item.figureTitle}</dd>
+              </div>
+              <div>
+                <dt>图中需要展示</dt>
+                <dd>${item.requirement}</dd>
+              </div>
+              <div>
+                <dt>验收口径</dt>
+                <dd>${item.acceptance}</dd>
+              </div>
+              <div>
+                <dt>交付要求</dt>
+                <dd>${item.deliverable}</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      `).join("");
+      els.empty.style.display = items.length ? "none" : "block";
+      const selectedModule = modules.find(mod => mod.id === state.current.module);
+      els.title.textContent = selectedModule ? selectedModule.name : "全部模块";
+      els.desc.textContent = selectedModule
+        ? `${selectedModule.name}包含 ${selectedModule.features.length} 个功能节点，每个节点均需配置一张对应软件图。${selectedModule.desc}`
+        : "每个功能节点建议配一张软件图，图形类型以界面示意图、处理流程图、功能结构图和校验清单图为主，图题需紧贴图片下方并使用模板题注样式。";
+      els.moduleCount.textContent = selectedModule ? "1" : modules.length;
+      els.featureCount.textContent = items.length;
+      els.imageCount.textContent = items.length;
+      els.pendingCount.textContent = items.filter(item => item.status === "待绘制").length;
+      els.routeView.textContent = `当前路由：${location.hash || "#module=all"}`;
+    }
+
+    function render() {
+      renderNav();
+      renderCards();
+      els.search.value = state.current.q;
+    }
+
+    els.nav.addEventListener("click", event => {
+      const button = event.target.closest("button[data-module]");
+      if (!button) return;
+      route.write({ module: button.dataset.module, q: state.current.q });
+    });
+
+    els.search.addEventListener("input", event => {
+      state.current.q = event.target.value;
+      renderCards();
+      history.replaceState(null, "", `#${new URLSearchParams({ module: state.current.module, q: state.current.q }).toString()}`);
+    });
+
+    els.reset.addEventListener("click", () => {
+      route.write({ module: "all", q: "" });
+    });
+
+    window.addEventListener("hashchange", () => {
+      state.current = route.parse();
+      render();
+    });
+
+    if (!location.hash) {
+      history.replaceState(null, "", "#module=all");
+    }
+    render();
+  </script>
+</body>
+</html>

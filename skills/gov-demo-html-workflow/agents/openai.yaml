@@ -1,0 +1,4 @@
+interface:
+  display_name: "Government Demo HTML Workflow"
+  short_description: "Build realistic government-facing HTML demos and screenshots"
+  default_prompt: "Use $gov-demo-html-workflow to build or improve blue-white government software HTML demos, split workflow pages, capture screenshots, and verify visual quality."

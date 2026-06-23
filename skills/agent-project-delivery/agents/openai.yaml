@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Project Delivery"
+  short_description: "Deliver complete agent project prototypes with pages and diagrams"
+  default_prompt: "Use $agent-project-delivery to turn bid requirements into an agent project folder with hierarchy diagrams, prototype pages, navigation, and verification."
